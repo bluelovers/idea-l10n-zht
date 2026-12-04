@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0](https://github.com/bluelovers/idea-l10n-zht/compare/idea-l10n-zht@1.0.0...idea-l10n-zht@1.0.0) (2026-12-04)
+
+
+
+### 🛠　Build System
+
+* **original:** update original source ( 263.7307.348 ) ([8ac32e1](https://github.com/bluelovers/idea-l10n-zht/commit/8ac32e103729554fae648106b4258be1b2ff2354))
+* **original:** update original source ( 263.7307.348 ) ([618f631](https://github.com/bluelovers/idea-l10n-zht/commit/618f631fdd6ba7f5c4881146e9e3a23663235806))
+* **release:** update build ( 263.7307.348 ) ([bd4801c](https://github.com/bluelovers/idea-l10n-zht/commit/bd4801cebacd0c8e23e85fc6b7577b78961739e4))
+* **release:** update dev build files ( 263.7307.348 ) ([0e2e3a7](https://github.com/bluelovers/idea-l10n-zht/commit/0e2e3a7366de71d0d47c321a7cbd30283c6ec799))
+* **release:** updatePlugins.xml ([84262b4](https://github.com/bluelovers/idea-l10n-zht/commit/84262b48c58c8bc1fb937f969030f67ac26015fa))
+* **release:** update dev build files ( 263.7307.348 ) ([b7735ca](https://github.com/bluelovers/idea-l10n-zht/commit/b7735ca7d8f060d42a859020e97807ffc37c563f))
+* **test:** update snapshots ( 263.7307.348 ) ([cecb344](https://github.com/bluelovers/idea-l10n-zht/commit/cecb34405d8bfd4b1fb1dc2855e30549e4a2f735))
+
+
+
 # [1.0.0](https://github.com/bluelovers/idea-l10n-zht/compare/idea-l10n-zht@1.0.0...idea-l10n-zht@1.0.0) (2026-09-15)
 
 
