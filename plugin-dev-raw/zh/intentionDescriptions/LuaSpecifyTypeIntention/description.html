@@ -1,0 +1,7 @@
+<html><body>
+為未標註類型的 <code>local</code> 變數新增顯式類型註解，當從其初始化函式推斷出的類型具有簡單的書寫形式（基元類型、可選類型或其聯合類型）時，使用該類型。不提供表結構和未知類型。
+<!-- tooltip end -->
+<pre><code>local n = getCount()</code></pre>
+會變為
+<pre><code>local n: number = getCount()</code></pre>
+</body></html>

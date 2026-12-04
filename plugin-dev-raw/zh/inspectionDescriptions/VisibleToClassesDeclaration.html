@@ -1,0 +1,44 @@
+<html>
+<body>
+報告在宣告位置錯誤使用了 <code>@VisibleToClasses</code> 註解。
+<p>
+  該註解將 API 元素限制為其中列出的類別以及宣告該元素的整個 JPS 模組，因為它隱含了 Kotlin <code>internal</code> 的可見性。
+  因此，它適用於每個可以被多個類別存取的元素，是否需要 <code>@ApiStatus.Internal</code> 標記取決於該元素的有效可見性，即其自身的修飾符與其包含類別的修飾符的組合結果：
+</p>
+<table>
+  <tr>
+    <th align="left">有效可見性</th>
+    <th align="left"><code>@VisibleToClasses</code></th>
+    <th align="left"><code>@ApiStatus.Internal</code></th>
+  </tr>
+  <tr>
+    <td><code>public</code>、<code>protected</code></td>
+    <td>允許</td>
+    <td>在元素上、包含類別中或在 <code>package-info.java</code> 中需要</td>
+  </tr>
+  <tr>
+    <td>Kotlin <code>internal</code>、Java package-private</td>
+    <td>允許</td>
+    <td>不適用，因此不需要</td>
+  </tr>
+  <tr>
+    <td><code>private</code></td>
+    <td>已報告</td>
+    <td>&mdash;</td>
+  </tr>
+</table>
+<p>
+  報告了一個 <code>private</code> 元素，因為能夠存取該元素的所有內容都已在同一個檔案中，因而也在該宣告模組中，而註解本身允許這種情況，因此該處的類別列表並不會限制任何內容。
+</p>
+<p>
+  除此之外，在以下情況下會報告該註解：
+</p>
+<ul>
+  <li>允許的類別列表為空；</li>
+  <li>所列的名稱與專案的任何類別均不對應。搜尋整個專案，因為允許使用 API 的類別通常屬於一個模組，而該模組會依賴於該 API 的模組。嵌套類別可以拼寫為 <code>com.example.Outer.Nested</code> 或 <code>com.example.Outer$Nested</code>。</li>
+</ul>
+<p>
+  <code>package-info.java</code> 的 package 語句中的 <code>@VisibleToClasses</code> 始終需要在同一個 package 語句中具有 <code>@ApiStatus.Internal</code>：一個軟體套件絕不會是 <code>internal</code>。
+</p>
+</body>
+</html>

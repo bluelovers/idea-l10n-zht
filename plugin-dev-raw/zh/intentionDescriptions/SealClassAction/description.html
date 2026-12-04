@@ -1,7 +1,6 @@
 <html>
 <body>
-如果一個類別沒有子類別，則使該類成為 final。
-<p>如果有子類別，則意圖將類別轉換為 sealed 類別，並在 <code>permits</code> 子句中提供其子類別的列表（用於其他編譯單元中的子類別）。
-  如果子類別沒有標記為 <code>sealed</code> / <code>non-sealed</code> / <code>final</code>，<code>non-sealed</code> 修飾符會自動應用於他們。</p>
+向類別新增 <code>sealed</code> 修飾符，並在 <code>permits</code> 子句中提供其子類別的列表（用於其他編譯單元中的子類別）。
+如果該類沒有子類別，它將獲得 <code>final</code> 修飾符。任何未標記為 <code>sealed</code>、<code>non-sealed</code> 或 <code>final</code> 的子類別將獲得 <code>non-sealed</code> 修飾符。
 </body>
 </html>

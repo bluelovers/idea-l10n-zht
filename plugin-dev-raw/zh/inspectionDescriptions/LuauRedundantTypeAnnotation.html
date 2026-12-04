@@ -1,0 +1,3 @@
+<html><body>
+報告類型註解與 Luau 根據初始化函式推斷出的類型完全一致的 <code>local x: T = e</code>，因為顯式編寫該註解沒有額外作用 — <code>local n: number = 1</code> 可被簡化為 <code>local n = 1</code>。僅對能夠精確推斷值類型的普通基元類型觸發檢查；不處理表、聯合類型、可選類型以及使用者/引擎類型。
+</body></html>

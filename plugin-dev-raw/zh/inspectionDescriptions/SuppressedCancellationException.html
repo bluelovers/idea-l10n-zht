@@ -1,0 +1,54 @@
+<html>
+<body>
+報告可能禁止 <code>CancellationException</code> 的 <code>catch</code> 子句和 <code>runCatching</code> 呼叫。
+<p>
+    協程中的取消是協作式取消。某項取消通過 CancellationException 傳播。
+    如果捕獲但不重新拋出，協程在被取消後仍會繼續執行。
+</p>
+<p><b>範例：</b></p>
+<pre><code>
+    suspend fun load(): Data? = try {
+        fetch()
+    } catch (e: Exception) {
+        null
+    }
+</code></pre>
+<p>呼叫 <code>ensureActive()</code> 以在處理故障之前重新拋出取消：</p>
+<pre><code>
+    suspend fun load(): Data? = try {
+        fetch()
+    } catch (e: Exception) {
+        if (e is CancellationException) currentCoroutineContext().ensureActive()
+        null
+    }
+</code></pre>
+<p>或者，單獨捕獲 <code>CancellationException</code> 並重新拋出：</p>
+<pre><code>
+    suspend fun load(): Data? = try {
+        fetch()
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        null
+    }
+</code></pre>
+<p>這同樣適用於 <code>runCatching</code>，它也會捕獲 <code>CancellationException</code>：</p>
+<pre><code>
+    suspend fun load(): Data? = runCatching { fetch() }.getOrNull()
+</code></pre>
+<p>在該鏈上新增一個 <code>onFailure</code> 鏈接以重新拋出取消：</p>
+<pre><code>
+    suspend fun load(): Data? = runCatching { fetch() }
+        .onFailure { if (it is CancellationException) currentCoroutineContext().ensureActive() }
+        .getOrNull()
+</code></pre>
+<p>在該呼叫之後呼叫 <code>ensureActive()</code> 同樣有效：</p>
+<pre><code>
+    suspend fun load(): Data? {
+        val result = runCatching { fetch() }.getOrNull()
+        currentCoroutineContext().ensureActive()
+        return result
+    }
+</code></pre>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<html>
+<body>
+報告已宣告但從未被讀取的區域變數。
+<p>
+  未使用的區域變數通常是編輯後留下的無效程式碼。將有意未使用的變數重命名為 <code>_</code> 以禁止警告，或使用快速修復移除單個名稱宣告。
+</p>
+<pre><code>
+local used = compute()
+local unused = 1   -- reported
+print(used)
+</code></pre>
+</body>
+</html>

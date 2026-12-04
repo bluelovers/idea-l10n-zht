@@ -1,0 +1,3 @@
+<html><body>
+報告 <code>local f = function() … f() … end</code>，其中的內部 <code>f</code> 並未參照正在宣告的區域變數 — <code>local</code> 的作用域僅在其語句<em>之後</em>開始，因此初始化函式內部的名稱綁定到外部或全域 <code>f</code>，遞迴函式靜默呼叫錯誤的物件（或因 <code>nil</code> 而出錯）。該快速修復會將其覆寫為<code>local function f() … end</code>，其名稱在函式體內部的作用域中。
+</body></html>

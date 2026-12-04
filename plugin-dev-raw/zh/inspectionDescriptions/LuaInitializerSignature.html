@@ -1,0 +1,5 @@
+<html><body>
+報告宣告的參數數量多於類別建構函式實際傳入參數數量的初始化函式方法 (<code>function Widget:init(x)</code>)。小工具風格的框架會從 <code>new</code> 中通過反射呼叫初始化函式方法 &mdash; <code>if o.init then o:init() end</code> &mdash; 且<em>不</em>傳入任何實參，因此所有宣告的參數在執行時都會靜默設為 <code>nil</code>。
+<p>
+此檢查基於精確分析，而非啟發式判斷：它會解析類別的實際建構函式，找到其中的初始化函式呼叫，並將實參數量與宣告的參數數量進行比較。如果建構函式轉發 vararg（例如 middleclass 的 <code>instance:initialize(...)</code>），或者無法解析建構函式，則<em>不會</em>觸發此檢查。
+</body></html>

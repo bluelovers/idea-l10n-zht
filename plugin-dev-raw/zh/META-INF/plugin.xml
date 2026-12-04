@@ -1,7 +1,7 @@
 <idea-plugin allow-bundled-update="true">
  <id>com.intellij.zh-tw</id>
- <version>262.9437.145</version>
- <idea-version since-build="262.9437.145"/>
+ <version>263.7307.348</version>
+ <idea-version since-build="263.7307"/>
  <name>Chinese (Traditional) Language Pack / 繁體中文語言包</name>
  <vendor url="https://github.com/bluelovers/idea-l10n-zht">bluelovers</vendor>
  <category>Language Pack</category>
@@ -125,6 +125,9 @@
 <p><a href="https://www.jetbrains.com/?from=idea-l10n-zht"><img src="https://raw.githubusercontent.com/bluelovers/idea-l10n-zht/master/jetbrains.svg" alt="jetbrains.svg" /></a></p>
 ]]></description>
  <change-notes><![CDATA[See <a href="https://github.com/bluelovers/idea-l10n-zht/commits/master">https://github.com/bluelovers/idea-l10n-zht/commits/master</a> or <a href="https://github.com/bluelovers/idea-l10n-zht/blob/master/CHANGELOG.md">CHANGELOG.md</a>]]></change-notes>
+ <dependencies>
+  <module name="intellij.platform.core"/>
+ </dependencies>
  <depends>com.intellij.modules.platform</depends>
  <extensions defaultExtensionNs="com.intellij">
   <languageBundle locale="zh-TW" displayName="Chinese (Traditional) Language Pack / 繁體中文語言包"/>

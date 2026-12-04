@@ -1,0 +1,9 @@
+<html><body>
+報告範圍永遠不會按編寫的語句進行迭代的 <code>for</code> 迴圈：
+<ul>
+  <li><code>for i = #t, 1 do</code> — 遞減計數，但預設步長為 <code>1</code>，因此函式體永遠不會執行；該快速修復會追加 <code>, -1</code></li>
+  <li><code>for i = 1, 10, 0 do</code> — 在 Lua 5.3 及更早版本中，步長為零會導致無限迴圈，在 Lua 5.4 中則會拋出 <code>'for' step is zero</code> 錯誤。</li>
+  <li><code>for i = 10, 1, 1 do</code> — 步長遠離限值，因此迴圈會執行零次</li>
+</ul>
+僅檢查字面量邊界和以 <code>#</code> 長度作為起始值的情況；包含變數邊界或步長的迴圈永遠不會被標記。
+</body></html>

@@ -1,7 +1,7 @@
 <html>
 <body>
 報告可被取代為 elvis 運算符和 <code>error(...)</code> 的非 null 斷言 (<code>!!</code>) 呼叫。
-<p>非 null 斷言可能導致意想不到的 NPE (NullPointerException)。 將其取代為 <code>?: error(...)</code> 會使失敗顯現出來，並支援整個檔案的檢查清理。</p>
+<p>非 null 斷言可能導致意想不到的 NPE (NullPointerException)。將其取代為 <code>?: error(...)</code> 會使失敗顯現出來，並支援整個檔案的檢查清理。</p>
 <p><b>範例：</b></p>
 <pre><code>
 fun test(number: Int?) {

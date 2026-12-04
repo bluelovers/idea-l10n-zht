@@ -2,7 +2,7 @@
 <body>
 <p>報告使用 <code>context.WithCancel(context.Background())</code> 建立可取消上下文並立即推遲 <code>cancel()</code>的測試程式碼。</p>
 
-<p>在 Go 1.24 及更高版本中，<code>t.Context()</code> 會返回一個在測試結束時自動取消的上下文。 這樣一來，手動 <code>WithCancel</code> 和 <code>defer cancel()</code> 對就變得冗餘。</p>
+<p>在 Go 1.24 及更高版本中，<code>t.Context()</code> 會返回一個在測試結束時自動取消的上下文。這樣一來，手動 <code>WithCancel</code> 和 <code>defer cancel()</code> 對就變得冗餘。</p>
 
 <p><b>範例：</b></p>
 <pre><code>

@@ -1,0 +1,8 @@
+<html>
+<body>
+<p>當 <a href="https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/cache/annotation/CachePut.html">@CachePut</a> 方法在 <a href="https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/cache/annotation/Cacheable.html">@Cacheable</a> 方法內部被呼叫，且兩者目標為同一個快取時，進行報告。</p>
+
+雖然 <code>@CachePut</code> 強制方法執行以更新快取，但 <code>@Cacheable</code> 在快取命中時跳過其主體的執行。
+因此，一旦外層結果被快取，將永遠不會到達 <code>@CachePut</code> 呼叫，因此快取更新會被靜默忽略。
+</body>
+</html>

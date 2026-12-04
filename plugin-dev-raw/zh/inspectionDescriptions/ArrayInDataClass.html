@@ -1,6 +1,6 @@
 <html>
 <body>
-報告 <code>data</code> 類別中類型為 <code>Array</code> 但沒有被覆寫的 <code>equals()</code> 或 <code>hashCode()</code> 的屬性。
+報告 <code>data class</code> 或 <code>value class</code> 中類型為 <code>Array</code> 但沒有被覆寫的 <code>equals()</code> 或 <code>hashCode()</code> 的屬性。
 <p>
     陣列參數通過參照相等進行了比較，這可能是一種意外行為。
     在此類別情況下，強烈建議覆寫 <code>equals()</code> 和 <code>hashCode()</code>。
@@ -28,6 +28,7 @@
       }
   }
 </code></pre>
+<p>對於 <code>value class</code>，該快速修復會生成特定於值類別的 <code>equals()</code>。</p>
 <!-- tooltip end -->
 </body>
 </html>

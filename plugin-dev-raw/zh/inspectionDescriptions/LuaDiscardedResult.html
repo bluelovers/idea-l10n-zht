@@ -1,0 +1,8 @@
+<html><body>
+標記被呼叫方是已知無副作用的 stdlib 函式的呼叫宣告 —
+單獨一行的 <code>string.rep("x", 3)</code>、<code>s:upper()</code>、<code>tostring(x)</code>。
+Lua 字串不可變，因此此類別呼叫會計算出一個值並立即丟棄；該語句沒有任何作用。涵蓋 <code>string</code>、<code>table</code>、
+<code>math</code> 和 <code>os</code> 中的純函式部分、純全域函式（<code>tostring</code>、
+<code>tonumber</code>、<code>type</code>…），以及方法風格的字串呼叫。如果呼叫的結果在任意位置被使用，則不會標記該呼叫；同樣，如果被呼叫方被同一檔案中的區域變數所遮蔽 (<code>local string = …</code>)，也不會對其進行標記。建議將結果賦給區域變數，或者對於 
+<code>s:gsub(…)</code> 樣式的呼叫，將其重新賦給接收者。
+</body></html>

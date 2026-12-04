@@ -1,0 +1,3 @@
+<html><body>
+標記左動作數為 <code>true</code>/<code>false</code>/<code>nil</code> 字面量的 <code>and</code>/<code>or</code>，因此表達式是常數或簡化為右動作數 —<code>true and x</code> → <code>x</code>，<code>false or x</code> → <code>x</code>，<code>false and x</code> → <code>false</code>，<code>true or x</code> → <code>true</code>。建議簡化。不標記右動作數為常數的表達式 (<code>x and true</code>)：根據 Lua 基於真值返回動作數值的語意，它們並不等價於 <code>x</code>。
+</body></html>

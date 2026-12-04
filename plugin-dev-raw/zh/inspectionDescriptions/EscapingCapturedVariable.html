@@ -1,0 +1,24 @@
+<html>
+<body>
+報告被轉義 lambda 捕獲的可變區域變數 (<code>var</code>)，即在封閉函式完成後可能執行的 lambda，如傳遞給 <code>lazy</code>、<code>launch</code> 等的 lambda。
+<p>
+    Lambda 通過參照捕獲區域變數，因此如果在 lambda 執行之前對變數重新賦值，lambda 會觀察新值，而不是捕獲時的值。由於捕獲動作與重新賦值動作在程式碼中通常相距較遠這會導致某些錯誤很難被發現。
+</p>
+<p><b>範例：</b></p>
+<pre><code>
+  var seed = 3
+  val deferred = lazy { seed * 2 } // 在此處捕獲 'seed'
+  seed = 4
+  println(deferred.value) // 列印 8，而不是 6
+</code></pre>
+<p>為了設定明確的時間，建立一個帶有快照的新 <code>val</code></p>
+<pre><code>
+  var seed = 3
+  val snapshot = seed
+  val deferred = lazy { snapshot * 2 }
+  seed = 4
+  println(deferred.value) // 列印 6
+</code></pre>
+<!-- tooltip end -->
+</body>
+</html>

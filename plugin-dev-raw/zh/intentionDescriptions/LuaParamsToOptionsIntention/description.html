@@ -1,0 +1,12 @@
+<html><body>
+將函式的位置參數轉換為單個選項表參數：函式體會獲得一段 <code>local a, b = opts.a, opts.b</code> 的前置程式碼，並且每個呼叫點都會從 <code>f(x, y)</code> 覆寫為 <code>f{ a = x, b = y }</code>。在具有兩個或更多參數且不含 vararg 的函式宣告頭上提供。
+<!-- tooltip end -->
+<pre><code>function draw(x, y) ... end
+draw(1, 2)</code></pre>
+會變為
+<pre><code>function draw(opts)
+    local x, y = opts.x, opts.y
+    ...
+end
+draw{ x = 1, y = 2 }</code></pre>
+</body></html>

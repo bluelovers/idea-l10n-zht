@@ -1,6 +1,6 @@
 <html>
 <body>
-報告未安全關閉的 JDBC 資源。 此檢查報告的 JDBC 資源包括 <code>java.sql.Connection</code>、<code>java.sql.Statement</code>、<code>java.sql.PreparedStatement</code>、<code>java.sql.CallableStatement</code> 和 <code>java.sql.ResultSet</code>。
+報告未安全關閉的 JDBC 資源。此檢查報告的 JDBC 資源包括 <code>java.sql.Connection</code>、<code>java.sql.Statement</code>、<code>java.sql.PreparedStatement</code>、<code>java.sql.CallableStatement</code> 和 <code>java.sql.ResultSet</code>。
 <p>
   預設情況下，該檢查假定資源可以由名稱中帶有 'close' 或 'cleanup' 的任何方法關閉。
 </p>
@@ -18,7 +18,7 @@
 </p>
 <ul>
   <li>
-    是否允許在 <code>try</code> 塊內開啟 JDBC 資源。 此樣式不太合意，因為它比在 <code>try</code> 塊前面開啟資源更冗長。
+    是否允許在 <code>try</code> 塊內開啟 JDBC 資源。此樣式不太合意，因為它比在 <code>try</code> 塊前面開啟資源更冗長。
   </li>
   <li>
     資源能否通過任何將資源作為實參傳遞的方法呼叫來關閉。

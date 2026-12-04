@@ -2,7 +2,7 @@
 <body>
 報告將使用 <code>open="true"</code> 宣告的服務轉換為比服務接口更具體的類別的程式碼。
 <p>
-  如果服務在其 <code>plugin.xml</code> 註冊中被標記為 "open"，則可被其他延伸模組使用不同的實作覆寫。 將此類別服務轉換為特定的實作類別不安全，因為在執行時實際實例可能是不同的類別，從而會導致 <code>ClassCastException</code>。
+  如果服務在其 <code>plugin.xml</code> 註冊中被標記為 "open"，則可被其他延伸模組使用不同的實作覆寫。將此類別服務轉換為特定的實作類別不安全，因為在執行時實際實例可能是不同的類別，從而會導致 <code>ClassCastException</code>。
 </p>
 <p><b>範例：</b></p>
 <pre><code lang="xml">

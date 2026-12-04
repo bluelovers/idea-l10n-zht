@@ -1,0 +1,11 @@
+<html><body>
+報告無法賦給其宣告類型的 Luau 值：
+<ul>
+<li>帶有類型的 <code>local x: T = e</code> 初始化函式 — <code>local n: number = "text"</code>；</li>
+<li>一個 <code>return</code> 值與函式的宣告返回值類型不符合 — <code>function f(): number return "s" end</code>;</li>
+<li>字面量呼叫實參與參數的宣告類型不符合 — <code>f(1)</code>，其中 <code>f</code> 接收 <code>string</code> 類型的參數；</li>
+<li>兩個不相關類型之間的強制轉換 <code>e :: T</code> — <code>"text" :: number</code>。</li>
+</ul>
+為避免在類型引擎功能尚有限時產生誤報，僅當<b>兩側</b>均為精確已知的基元類型時才會觸發檢查（使用 <code>T?</code> 可允許 <code>nil</code>）；不處理使用者類型、引擎類型、呼叫、變數、聯合類型、表結構和多個返回值。
+完整類型引擎將提供更全面的可賦值性檢查。
+</body></html>

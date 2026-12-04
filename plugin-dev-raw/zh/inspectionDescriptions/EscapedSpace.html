@@ -8,7 +8,7 @@
 <pre><code>
   if (str.matches("\s+")) {...}
 </code></pre>
-在這裡，<code>"\\s+"</code> 可能是有意為之（以符合任何空白字元）。 如果不是，使用 <code>str.matches("&nbsp;+")</code> 則不那麼容易造成困惑。
+在這裡，<code>"\\s+"</code> 可能是有意為之（以符合任何空白字元）。如果不是，使用 <code>str.matches("&nbsp;+")</code> 則不那麼容易造成困惑。
 <p>
   提供的快速修復是將 <code>\s</code> 轉義取代為空格字元。
 </p>

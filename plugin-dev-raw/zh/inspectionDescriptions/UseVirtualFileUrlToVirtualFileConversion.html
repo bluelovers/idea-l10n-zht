@@ -1,0 +1,8 @@
+<html>
+<body>
+報告 URL 來自 <code>VirtualFileUrl</code> 的 VFS 尋找。
+<p>
+  呼叫 <code>VirtualFileManager.findFileByUrl(virtualFileUrl.getUrl())</code> 會繞過由工作區模型 URL API 維護的快取關聯。請在 Kotlin 中使用 <code>virtualFileUrl.virtualFile</code>，或在 Java 中使用 <code>VirtualFileUrls.getVirtualFile(virtualFileUrl)</code>。這些 API 會重複使用快取的 <code>VirtualFile</code>（如果可用），並保留現有的 VFS 尋找作為回退。
+</p>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<html>
+<body>
+報告使用 <code>:</code> 宣告 (<code>function Engine:get(&hellip;)</code>) 卻在使用時未提供接收者的方法。
+<p>報告以下兩種情況：</p>
+<ul>
+  <li>通過 <code>.</code> 呼叫且未傳入任何實參 (<code>Service.run()</code>)。方法未獲得接收者，因此其方法體中的 <code>self</code> 為 <code>nil</code>。這屬於錯誤。</li>
+  <li>將方法作為普通值進行賦值 (<code>self.check = Engine.get</code>)。新的欄位失去了接收者綁定，因此之後通過該欄位調用時，會將其他物件作為 <code>self</code> 傳入。這是 koreader 猴子補丁的 bug 類別。此情況報告為弱警告。</li>
+</ul>
+使用 <code>.</code> 宣告的函式沒有隱式接收者，因此不會報告。
+<!-- tooltip end -->
+<p>要保留接收者，請使用 <code>:</code> 呼叫方法 (<code>Service:run()</code>)、將接收者作為第一個實參傳入 (<code>Service.run(Service)</code>)，或將該值包裝在閉包中 (<code>self.check = function(...) return Engine:get(...) end</code>)。</p>
+</body>
+</html>

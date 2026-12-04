@@ -1,0 +1,25 @@
+<html>
+<body>
+報告某個呼叫點向其傳遞 <code>null</code> 字面量的非 null 參數。
+<p>範例：</p>
+<pre><code>class Greeter {
+  void greet(@NotNull String name) {
+    System.out.println("Hello, " + name);
+  }
+
+  void run() {
+    greet(null); // 報告了 'name'
+  }
+}</code></pre>
+<p>
+  此類別呼叫違反了該參數的非 null 約定。要麼實參必須變為非 null，要麼參數必須接受 <code>null</code>。
+</p>
+<p><b>導覽到 'null' 實參用法</b>快速修復顯示了所有此類別呼叫點。</p>
+<p>
+  該檢查必須在整個專案中搜尋呼叫點，因此僅在編輯器中有效。
+  它在批處理模式下不報告任何內容。在批處理模式下，您仍會收到<b>為 null 性和數據流問題</b>檢查所生成的呼叫點報告。
+</p>
+<!-- tooltip end -->
+<p><small>2026.3 版最新變化</small></p>
+</body>
+</html>

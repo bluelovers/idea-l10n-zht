@@ -1,0 +1,15 @@
+<html>
+<body>
+<p>
+  報告 <code>.env</code> 檔案中的 LangSmith 組態錯誤，這些錯誤會靜默停用追蹤或導致執行時錯誤：已棄用的 <code>LANGCHAIN_*</code> 密鑰（規範名稱為 <code>LANGSMITH_*</code>）、設定為不同值的舊版密鑰和現代密鑰、非小寫字串 <code>true</code> 的追蹤標誌、錯誤的區域端點主機（例如，<code>eu.smith.langchain.com</code> 而非 <code>eu.api.smith.langchain.com</code>）、缺失的 API 密鑰，以及從未啟用的追蹤。
+</p>
+<p><b>有問題的組態範例：</b></p>
+<pre><code>
+LANGCHAIN_TRACING_V2=True
+LANGCHAIN_API_KEY=lsv2_sk_...
+LANGCHAIN_ENDPOINT=https://eu.smith.langchain.com
+</code></pre>
+<p>快速修復會按規範形式重新命名密鑰，將追蹤值規范化，糾正端點主機，並插入缺失的密鑰。</p>
+<p>該檢查僅在依賴於 <code>langsmith</code>、<code>langchain</code> 或 <code>langgraph</code> 的專案中執行。</p>
+</body>
+</html>

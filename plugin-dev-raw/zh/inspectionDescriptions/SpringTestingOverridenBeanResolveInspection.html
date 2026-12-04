@@ -2,6 +2,8 @@
 <body>
 <p>報告 @MockitoBean、@MockitoSpyBean 和 @TestBean 註解的 <code>value</code> 參數中不正確的 bean/方法參照。
 
+<p>另外還報告一個類型與多個 Bean 符合，並且欄位名稱與其中任何一個都不符合的未命名 @MockitoBean / @MockitoSpyBean 欄位：無法選擇要覆寫的 Bean，測試在執行時失敗。指定目標 Bean 名稱以進行解析。
+
 <p><b>範例：</b></p>
 <pre><code>
 @SpringBootTest
@@ -11,6 +13,9 @@ class TestBeanApplicationTests {
 
   @TestBean  // 報告“找不到 static 工廠方法”
   UserService userService;
+
+  @MockitoBean  // 報告“無法解析要覆寫的 Bean。“存在多個 'UserService' 類型的 Bean”
+  UserService userService;  // 存在兩個 UserService 類型的 Bean，而且兩個 Bean 的名稱都不是“userService”
 }
 </code></pre>
 </body>

@@ -1,0 +1,53 @@
+<html>
+<body>
+報告每次存取時返回新可變物件的屬性 getter。
+<p>
+包含可變物件的屬性通常只保留一個物件。隨後，每個呼叫方都讀取並變更同一個物件。
+</p>
+<p>
+一個 getter 即可打破這一迴圈。它在每次存取時都會重新執行並返回一個新物件，這樣一個呼叫方變更的物件便不會被其他呼叫方讀取。
+</p>
+<p>
+該檢查涵蓋了協程物件 <code>Job</code>、<code>SupervisorJob</code>、
+<code>CompletableDeferred</code>、<code>CoroutineScope</code>、<code>MainScope</code>、
+<code>MutableStateFlow</code>、<code>MutableSharedFlow</code>、<code>Channel</code>、
+<code>Mutex</code> 和 <code>Semaphore</code> 。
+</p>
+<p>
+它還涵蓋了 <code>mutableListOf</code> 或 <code>mutableMapOf</code> 等可變集合工廠。
+</p>
+<p>範例：</p>
+<pre><code>
+  class Service {
+      val job get() = Job()
+      val items get() = mutableListOf&lt;String&gt;()
+
+      fun add(value: String) {
+          items.add(value) // 丟失：這會寫入一個新列表
+      }
+
+      fun stop() {
+          job.cancel() // 沒有影響：這會取消一項新作業
+      }
+  }
+</code></pre>
+<p>要共享一個物件，請使用初始設定式宣告屬性：</p>
+<pre><code>
+  class Service {
+      val job = Job()
+      val items = mutableListOf&lt;String&gt;()
+
+      fun add(value: String) {
+          items.add(value)
+      }
+
+      fun stop() {
+          job.cancel()
+      }
+  }
+</code></pre>
+<p>
+如果您想要一個工廠，請改用函式。 <code>newJob()</code> 之類的名稱會向呼叫方展示意圖。
+</p>
+</body>
+</html>

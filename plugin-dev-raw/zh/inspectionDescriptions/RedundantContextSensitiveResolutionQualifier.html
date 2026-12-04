@@ -1,0 +1,27 @@
+<html>
+<body>
+報告可以移除的顯式限定符，以支援<a href="https://github.com/Kotlin/KEEP/issues/379">可感知上下文的解析</a> (CSR)。
+<p>
+    啟用可感知上下文的解析後，枚舉條目或密封子類別可以通過其短名稱在具有符合預期類型的​​位置上參照，因此前導限定符變得不必要。此檢查會報告此類別限定符，相關的“移除冗餘限定符名稱”快速修復會將其移除。
+</p>
+<p>
+    與“冗餘限定符名稱”檢查不同，此檢查<i>僅</i>報告由於可感知上下文的解析而可移除的限定符。預設情況下停用：如果您希望檢查和移除所有此類別限定符（例如在整個專案中），則將其啟用。
+</p>
+<p><b>範例：</b></p>
+<pre><code>
+  enum class Color { RED, GREEN }
+
+  fun paint(color: Color) {
+      if (color == Color.RED) { /* ... */ } // 'Color.' 限定符冗餘
+  }
+</code></pre>
+<p>在套用快速修復後：</p>
+<pre><code>
+  enum class Color { RED, GREEN }
+
+  fun paint(color: Color) {
+      if (color == RED) { /* ... */ }
+  }
+</code></pre>
+</body>
+</html>

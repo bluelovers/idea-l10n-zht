@@ -1,0 +1,14 @@
+<html><body>
+將條件是頂層 <code>and</code> 的 <code>if</code> 語句拆分為兩條嵌套的 <code>if</code> 語句— 與“合併嵌套 'if'”相反。
+<!-- tooltip end -->
+<pre><code>if a and b then
+    doWork()
+end</code></pre>
+會變為
+<pre><code>if a then
+    if b then
+        doWork()
+    end
+end</code></pre>
+僅在 <code>if</code> 沒有 <code>elseif</code>/<code>else</code> 時提供。
+</body></html>

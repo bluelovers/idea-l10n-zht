@@ -1,0 +1,16 @@
+<html>
+<body>
+<p>
+  報告宣告的 <code>"env"</code> 檔案不存在的 <code>langgraph.json</code>。缺少 env 檔案時，<code>langgraph dev</code> 和本地執行會讀取不同的組態。
+</p>
+<p><b>範例：</b></p>
+<pre><code>
+{
+  "dependencies": ["."],
+  "graphs": { "agent": "./my_agent/agent.py:graph" },
+  "env": ".env"
+}
+</code></pre>
+<p>如果 <code>langgraph.json</code> 旁邊不存在 <code>.env</code>，該路徑會被醒目提示為錯誤。</p>
+</body>
+</html>

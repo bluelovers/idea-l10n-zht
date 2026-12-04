@@ -1,0 +1,3 @@
+<html><body>
+報告全域 <code>type()</code> 函式的誤用。將 <code>type(x)</code> 與其絕不可能返回的字串（即除 <code>nil</code>、<code>boolean</code>、<code>number</code>、<code>string</code>、<code>table</code>、<code>function</code>、<code>thread</code>、<code>userdata</code> 之外的字串）進行比較，會使檢查結果恒定（<code>type(x) =="strng"</code> 始終為 false）；對於近似拼寫錯誤，會提供更正建議，而使用 <code>"integer"</code>/<code>"float"</code> 則會指向 <code>math.type()</code>（Lua 5.3 及更高版本）。將比較表達式放在呼叫內部 (<code>type(x == "number")</code>)，會將 <code>type()</code> 應用於布林值，因此始終會返回 <code>"boolean"</code>；該修正會將其覆寫為 <code>type(x) == "number"</code>。如果呼叫中的 <code>type</code> 被區域變數或參數遮蔽，則不進行檢查。
+</body></html>

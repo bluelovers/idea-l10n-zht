@@ -26,7 +26,7 @@ logging:
 </code></pre>
 
 <p>
-  如果 <code>spring-configuration-metadata.json</code> 中未定義組態鍵，您可以套用建立 <code>META-INF/spring-additional-configuration-metadata.json</code> 檔案並定義必要鍵的“定義組態鍵”快速修復。</p>
+  如果未在 <code>spring-configuration-metadata.json</code> 中定義組態鍵，可以套用“定義組態鍵”快速修復，該快速修復會建立 <code>META-INF/additional-spring-configuration-metadata.json</code> 檔案並定義必要的鍵。</p>
 
 <p><b>範例：</b></p>
 <pre><code>
@@ -34,7 +34,7 @@ new:
   key: value # 報告 '無法解析組態屬性 'new.key''
 </code></pre>
 
-<p>套用該快速修復後，以下內容將新增到 <code>META-INF/spring-additional-configuration-metadata.json</code> 中：</p>
+<p>套用該快速修復後，以下內容將新增到 <code>META-INF/additional-spring-configuration-metadata.json</code> 中：</p>
 <pre><code lang="JSON">
 {
   "properties": [

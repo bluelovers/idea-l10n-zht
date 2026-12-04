@@ -15,6 +15,11 @@
   <li><code>Collections.singleton().stream()</code> &rarr; <code>Stream.of()</code>
   <li><code>Collections.emptyList().stream()</code> &rarr; <code>Stream.empty()</code>
   <li><code>stream.filter().findFirst().isPresent()</code> &rarr; <code>stream.anyMatch()</code>
+  <li><code>collection.stream().findFirst().isPresent()</code> &rarr; <code>!collection.isEmpty()</code>
+  <li><code>stream.filter(pred).collect(toList()).isEmpty()</code> &rarr; <code>stream.noneMatch(pred)</code>
+  <li><code>stream.filter(pred).toArray().length &gt; 0</code> &rarr; <code>stream.anyMatch(pred)</code>
+  <li><code>stream.collect(toList()).isEmpty()</code> &rarr; <code>stream.findFirst().isEmpty()</code>
+  <li><code>stream.collect(toList()).toArray()</code> &rarr; <code>stream.toArray()</code>
   <li><code>stream.collect(counting())</code> &rarr; <code>stream.count()</code>
   <li><code>stream.collect(maxBy())</code> &rarr; <code>stream.max()</code>
   <li><code>stream.collect(mapping())</code> &rarr; <code>stream.map().collect()</code>
@@ -32,7 +37,7 @@
   <li><code>stream.filter(x -> x.getValue() > 0).map(X::getValue)</code> &rarr; <code>stream.map(X::getValue).filter(x -> x > 0)</code>
 </ul>
 <p>
-  請注意，在某些情況下，取代語意可能略有差異。 例如，<code>Collections.synchronizedList(...).stream().forEach()</code> 不同步，而 <code>Collections.synchronizedList(...).forEach()</code> 同步。
+  請注意，在某些情況下，取代語意可能略有差異。例如，<code>Collections.synchronizedList(...).stream().forEach()</code> 不同步，而 <code>Collections.synchronizedList(...).forEach()</code> 同步。
   另外，如果得到的元素為 <code>null</code>，而 <code>Stream.max()</code> 在本例中拋出 <code>NullPointerException</code>，則 <code>collect(Collectors.maxBy())</code> 返回空的 <code>Optional</code>。
 </p>
 </body>

@@ -1,0 +1,3 @@
+<html><body>
+報告目標類型與已經為動作數推斷出的類型完全相同的 Luau 類型斷言 <code>expr :: T</code>，因此該轉換無效 — 在 <code>local n = 1</code> 中，斷言 <code>n :: number</code> 可被簡化為 <code>n</code>。僅當動作數被精確推斷為普通基元目標類型時才會觸發；不處理使用者類型、表類型、聯合類型和 <code>any</code> 類型。
+</body></html>

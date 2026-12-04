@@ -1,0 +1,24 @@
+<html>
+<body>
+報告不在平台為工具視窗讀取的捆綁包中的 <code>toolwindow.stripe.*</code> 鍵。
+<p>
+  平台通過工具視窗 ID 建置鍵。它會新增前綴 <code>toolwindow.stripe.</code>，並用下劃線取代每個空格。例如，工具視窗 <code>Version Control</code> 需要鍵 <code>toolwindow.stripe.Version_Control</code>。如果鍵缺失，條紋按鈕會靜默顯示 ID。
+</p>
+<p>
+  平台僅從一個捆綁包中讀取鍵：
+</p>
+<ul>
+  <li>對於核心延伸模組，它會讀取 <code>messages.IdeBundle</code>。</li>
+  <li>對於其他每個延伸模組，它會讀取宣告工具視窗的檔案描述子的 <code>&lt;resource-bundle&gt;</code>。內容模組不會繼承其延伸模組的捆綁包。
+    <code>&lt;depends config-file&gt;</code> 檔案描述子會繼承它，除非該檔案描述子宣告自己的捆綁包。
+  </li>
+</ul>
+<p>
+  要修正此問題，請將鍵移到該捆綁包中。
+  如果檔案描述子沒有宣告捆綁包，請宣告模組的捆綁包，並將鍵移動到其中。
+</p>
+<p>
+  該檢查不會報告工廠函式在 <code>ToolWindowFactory.init()</code> 中設定條紋標題的工具視窗。
+</p>
+</body>
+</html>

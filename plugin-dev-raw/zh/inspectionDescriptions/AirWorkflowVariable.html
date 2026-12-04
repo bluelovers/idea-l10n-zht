@@ -1,0 +1,22 @@
+<html>
+<body>
+報告未知變數和工作流提示中不可用的變數。
+<p>有些變數需要一個提供它們的觸發器：</p>
+<ul>
+  <li>變更的檔案變數需要 <code>session-finished</code> 觸發器或 Git 觸發器。</li>
+  <li><code>GIT_</code> 變數需要一個 Git 觸發器。 <code>GIT_REMOTE</code> 和 <code>GIT_REMOTE_BRANCH</code> 需要 <code>git-push</code> 或 <code>git-pull</code> 觸發器。</li>
+  <li><code>GIT_COMMIT_MESSAGE</code>、<code>COMMIT</code> 和 <code>REF-COMMIT</code> 需要 <code>git-commit</code> 觸發器。</li>
+</ul>
+<p>範例：</p>
+<pre><code>---
+name: Review
+trigger:
+  kind: manual
+agent:
+  name: codex
+---
+審查 ${CHANGED_FILES}。
+</code></pre>
+<p>手動觸發器不提供變更的檔案，因此 <code>${CHANGED_FILES}</code> 在此不可用。</p>
+</body>
+</html>

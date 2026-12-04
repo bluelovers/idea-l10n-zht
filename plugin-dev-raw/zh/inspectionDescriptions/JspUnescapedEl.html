@@ -1,8 +1,8 @@
 <html>
 <body>
-報告 JSP 頁面中未轉義的 EL 表達式中的非安全資料。 此類別情況可能導致<a href="https://en.wikipedia.org/wiki/Cross-site_scripting">跨站腳本攻擊 (XSS)</a> 漏洞。
+報告 JSP 頁面中未轉義的 EL 表達式中的非安全資料。此類別情況可能導致<a href="https://en.wikipedia.org/wiki/Cross-site_scripting">跨站腳本攻擊 (XSS)</a> 漏洞。
 <p>
-  下面的描述使用術語<b>未受污染的</b>資料來指代安全可信的資料，與<b>受污染的</b>（不安全、不可信）相對。 請參閱 <a href="https://en.wikipedia.org/wiki/Taint_checking">污點檢查</a>獲取更多資訊。
+  下面的描述使用術語<b>未受污染的</b>資料來指代安全可信的資料，與<b>受污染的</b>（不安全、不可信）相對。請參閱 <a href="https://en.wikipedia.org/wiki/Taint_checking">污點檢查</a>獲取更多資訊。
 </p>
 <p>
   安全的（未受污染的）物件為：
@@ -15,7 +15,7 @@
 </ul>
 <p>
 對於所提供的資料，JSP 頁面可能有不同的上下文，如果資料對於一個上下文是安全的，並不一定意味著它對所有上下文都是安全的。
-有關範例，請參閱<a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html#output-encoding">跨站腳本攻擊防御備忘單</a>。 此檢查會跳過在<b>所有</b>上下文中標記為 untainted（安全）的資料。
+有關範例，請參閱<a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html#output-encoding">跨站腳本攻擊防御備忘單</a>。此檢查會跳過在<b>所有</b>上下文中標記為 untainted（安全）的資料。
 </p>
 <p>
   此檢查支援以下選項以將方法和欄位標記為安全：
@@ -65,7 +65,7 @@
   可以新增自訂轉義函式（請參閱“轉移函式”頁籤）。
   現在，它包含來自 JSTL 的返回安全值的函式（例如，已知的 <code>escapeXml</code> 函式）。
   它不需要使用不同的命名空間 URI 定義兩次 JSTL 函式。
-  如果使用了 http://java.sun.com/jsp/jstl/functions 或 http://java.sun.com/jstl/functions 中的一個，另一個也將被檢查。 也可以根據名稱在任何地方跳過轉義函式。
+  如果使用了 http://java.sun.com/jsp/jstl/functions 或 http://java.sun.com/jstl/functions 中的一個，另一個也將被檢查。也可以根據名稱在任何地方跳過轉義函式。
   為此，請將命名空間 URI 欄位留空。
 </p>
 </body>

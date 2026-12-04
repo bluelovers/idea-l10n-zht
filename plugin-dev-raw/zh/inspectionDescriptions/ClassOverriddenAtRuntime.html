@@ -1,17 +1,22 @@
 <html>
 <body>
-報告將在<b>執行時</b>而不是編譯時解析為不同的類別的類別參照。
+報告將在執行時而不是編譯時解析為<b>不同的類別</b>的類別參照。
+<br><br>
+當多個相依項提供相同的完全限定名稱，而編譯和執行時類別路徑選擇不同的名稱時，就會發生這種情況。這可能會導致 <code>NoSuchMethodError</code>、<code>NoSuchFieldError</code> 或其他意想不到的執行時行為。
+<!-- tooltip end -->
 <br><br>
 <b>範例：</b>
 <pre>
   MainModule
   ├── DepModule
-  │   └── Av1.jar  ← my.example.A（將在執行時使用！）
+  │   └── Av1.jar  ← my.example.A（在執行時載入）
   └── Av2.jar      ← my.example.A（在編譯時使用）
 </pre>
 該 IDE 從 <code>Av2</code> 中解析 <code>A</code>，但 JVM 從 <code>Av1</code> 載入它。
-呼叫僅在 <code>Av2</code> 中存在的方法會導致 <code>NoSuchMethodError</code>。
 <br><br>
-<b>修正</b>：將 <code>Av2</code> 移至 <code>DepModule</code> 之前，使編譯和執行時均使用相同的類別。
+<b>如何修正</b>：根據具體情況，重新排列相依項（例如，將 <code>Av2</code> 移至 <code>DepModule</code> 之前）、移除其中一項、或將傳遞相依項設為<b>已匯出</b>。
+<br><br>
+僅適用於 IntelliJ (JPS) 專案模型。
+<p><small>2026.3 版最新變化</small>
 </body>
 </html>

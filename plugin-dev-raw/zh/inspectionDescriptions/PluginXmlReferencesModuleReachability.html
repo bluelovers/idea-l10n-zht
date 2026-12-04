@@ -1,0 +1,25 @@
+<html>
+<body>
+報告延伸模組 XML 檔案描述子中的參照，這些參照的目標無法通過包含模組的編譯和執行時相依項進行存取。
+<p>
+  將檢查以下參照：
+</p>
+<ul>
+  <li>從 <code>&lt;extensions&gt;</code> 條目參照的擴展點。</li>
+  <li>從延伸模組檔案描述子特性和標籤中參照的實作和接口類別（不包括由 <code>PluginXmlRegistrationCheckInspection</code> 處理的註冊）。</li>
+  <li>由其他動作和群組參照的動作和群組 ID（例如，<code>add-to-group</code> 的 <code>group-id</code>、<code>&lt;reference&gt;</code>、群組子項）。
+    僅定位特性（<code>relative-to-action</code>、<code>use-shortcut-of</code>）未檢查，因為執行時允許靈活降級：不可解析的錨將回退至群組末尾，缺少快捷方式的基礎動作只會使動作無快捷方式。</li>
+  <li>資源包參照（例如，<code>resource-bundle</code>、動作 <code>bundle</code>）。</li>
+</ul>
+
+<p>
+  一個延伸模組可以由幾個模組組成。此類別模組在執行時共享同一個註冊作用域，因此，即使沒有模組相依關係，同級模組的生產根中宣告的擴展點、動作和群組也可以存取，並且不會被報告。類別和資源包改為通過類別載入器進行解析，並且僅在由延伸模組主類別載入器載入的同級模組之間豁免：所有包含 <code>loading="embedded"</code> 的內容模組，或打包進主延伸模組 jar 且沒有自己的內容模組檔案描述子的模組。具有任何其他載入模式的內容模組都擁有自己的類別載入器，它只會看到宣告的相依關係，因此其類別和捆綁包仍會被報告。多模組延伸模組組態從 <code>Plugin DevKit | Plugin descriptor | Plugin.xml registration check</code> 檢查中獲取。
+</p>
+
+<p>
+  可以通過快速修復在包含參照元素的模組上新增建置系統相依項，在適用的情況下，還可以在延伸模組檔案描述子中新增相應的 <code>&lt;depends&gt;</code>、<code>&lt;dependencies&gt;</code> / <code>&lt;plugin&gt;</code> 或 <code>&lt;dependencies&gt;</code> / <code>&lt;module&gt;</code> 條目。
+  測試根中的檔案描述子會獲取測試範圍內的相依關係，因為它僅在測試類別路徑上載入。
+  參照另一個模組測試根的生產檔案描述子無法修正，因為測試輸出不會打包到延伸模組中。
+</p>
+</body>
+</html>

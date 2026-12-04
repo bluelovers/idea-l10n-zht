@@ -1,0 +1,15 @@
+<html>
+<body>
+<p>
+  報告在同一檔案中的 <code>langchain</code>、<code>langsmith</code> 或 <code>langgraph</code> import 之後執行的 <code>load_dotenv()</code> 呼叫。這些 SDK 在匯入時會讀取並快取追蹤組態，因此隨後的 <code>load_dotenv()</code> 會被忽略而不會產生任何錯誤，並且追蹤功能會保持停用狀態。
+</p>
+<p><b>範例：</b></p>
+<pre><code lang="Python">
+from langchain_openai import ChatOpenAI
+from dotenv import load_dotenv
+
+load_dotenv()
+</code></pre>
+<p>該快速修復會將 <code>load_dotenv()</code> 及其 import 移至 LangChain/LangSmith import 之上。</p>
+</body>
+</html>

@@ -2,7 +2,7 @@
 <body>
 <p>報告使用了可被取代為類型化原子值的原始 <code>sync/atomic</code> 函式，例如 <code>atomic.AddInt64</code> 和 <code>atomic.LoadInt64</code>。</p>
 
-<p><code>atomic.Int64</code> 等類型化原子值使原子存取成為欄位類型的一部分。 這有助於防止對同一值進行非原子存取，並避免 32 位平台上出現對齊問題。</p>
+<p><code>atomic.Int64</code> 等類型化原子值使原子存取成為欄位類型的一部分。這有助於防止對同一值進行非原子存取，並避免 32 位平台上出現對齊問題。</p>
 
 <p><b>範例：</b></p>
 <pre><code>

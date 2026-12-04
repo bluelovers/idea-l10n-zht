@@ -1,0 +1,25 @@
+<html>
+<body>
+<p>當 Spring 測試註解
+<a href="https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/test/context/junit/jupiter/EnabledIf.html">@EnabledIf</a>
+和 <code>@DisabledIf</code> 的 <code>value</code> / <code>expression</code> 特性為無法在執行時求值為布林值的普通字面量時，報告該特性。</p>
+
+<p>該特性必須為 SpEL 表達式 (<code>#{...}</code>)、屬性佔位符 (<code>${...}</code>)，
+或字面量 <code>true</code> / <code>false</code>。</p>
+
+<p><b>範例：</b></p>
+<pre><code lang="java">
+  @Test
+  @EnabledIf("yes") // 報告：不是 SpEL 表達式、佔位符或 'true'/'false'
+  void test() {...}
+
+  @Test
+  @EnabledIf("#{@conditionService.isConditionMet}") // 正常
+  void spelTest() {...}
+
+  @Test
+  @EnabledIf("${my.props.condition:true}") // 正常
+  void propertyTest() {...}
+</code></pre>
+</body>
+</html>

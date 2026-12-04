@@ -1,0 +1,8 @@
+<html>
+<body>
+報告無法解析為任何區域變數、參數或專案範圍全域變數，但與可通過 <code>require</code> 載入的Lua 模組檔案符合的名稱。
+<p>
+  在 Lua 中，普通檔案中的宣告只能通過 <code>require("module")</code> 存取（只有真正的全域變數才在專案範圍內可見）。參照此類別符號時，此檢查會建議在檔案頂部新增 <code>local &lt;name&gt; = require("&lt;module&gt;")</code> — 相當於 Lua 中的自動匯入。
+</p>
+</body>
+</html>

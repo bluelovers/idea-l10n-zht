@@ -1,0 +1,20 @@
+<html>
+<body>
+報告逗號形式的 <a href="https://sass-lang.com/documentation/breaking-changes/if-function/">Sass <code>if()</code> 函式</a>。
+Dart Sass 1.95.0 已將其棄用，並計劃在 Dart Sass 3.0.0 中將其移除。
+請改用 CSS 樣式。
+<p><b>範例：</b></p>
+<pre><code>
+.a {
+  width: if($wide, 70%, 50%);
+}
+</code></pre>
+<p>在套用該快速修復後：</p>
+<pre><code>
+.a {
+  width: if(sass($wide): 70%; else: 50%);
+}
+</code></pre>
+<!-- tooltip end -->
+</body>
+</html>

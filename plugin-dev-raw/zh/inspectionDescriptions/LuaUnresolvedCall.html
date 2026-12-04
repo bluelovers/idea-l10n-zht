@@ -1,0 +1,12 @@
+<html>
+<body>
+報告對無法解析為任何區域變數、參數或專案範圍全域變數（包括庫/生成的綁定全域變數，例如引擎 API）的純全域函式的呼叫。
+<p>
+  在 Lua 中，呼叫 <code>nil</code> 全域變數總會導致執行時錯誤 (<code>attempt to call a nil value</code>)，因此該檢查通常會標記拼寫錯誤 &mdash; 例如將 <code>msg.post(".", "acquire_input_focus")</code> 誤寫為 <code>post(".", "acquire_input_focus")</code>。
+</p>
+<p>
+  僅報告純名稱呼叫 (<code>foo()</code>)；不報告成員呼叫 (<code>x.foo()</code>)。
+  對於由 IDE 未建模的主機注入的全域變數，可以通過 <code>LuaEnvironmentProvider</code> 進行宣告，以消除警告。
+</p>
+</body>
+</html>

@@ -1,6 +1,7 @@
 <html>
 <body>
-<p>當未定義 <code>__str__</code>、<code>__repr__</code> 或 <code>__format__</code> 的類型轉換為字串時，進行報告。 預設的字串表示形式可能不適用於偵錯或顯示目的。</p>
+<p>當未定義 <code>__str__</code>、<code>__repr__</code> 或 <code>__format__</code> 的類型轉換為字串時，進行報告。預設的字串表示形式可能不適用於偵錯或顯示目的。</p>
+<p>該檢查不會報告某個類型來自沒有執行時模組的類型存根的情況。此類別存根通常會省略僅覆寫 <code>object</code> 類別中對應方法的 <code>__str__</code> 和 <code>__repr__</code>，因此 IDE 無法確定類型定義的內容。</p>
 <p><b>範例：</b></p>
 <pre><code>
 class A:

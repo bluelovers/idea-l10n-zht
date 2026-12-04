@@ -1,0 +1,69 @@
+<html>
+<body>
+<p>當包含模組的類別路徑中缺少 <code>kotlin-reflect</code> 時，報告 Kotlin 程式碼中 <code>fastjson2</code> 或 <code>fastjson2-kotlin</code> 的使用情況。</p>
+
+<p>根據 Fastjson2 文檔，在使用 Kotlin 資料類別或基於建構函式的參數傳遞時，建議使用 <code>kotlin-reflect</code>。</p>
+
+<p>如果沒有 <code>kotlin-reflect</code>，在某些環境下可能無法解析建構函式參數名稱，這可能導致 Kotlin 類別的反序列化失敗或產生不正確的結果。</p>
+
+<!-- tooltip end -->
+
+<p>範例：</p>
+
+<pre><code lang="kotlin">
+// FILE: Main.kt
+
+import com.alibaba.fastjson2.JSON
+
+data class User(
+    val name: String,
+    val age: Int,
+)
+
+fun main() {
+    val json = """{"name":"Alice","age":30}"""
+
+    //如果沒有 kotlin-reflect，在某些環境下，Kotlin 類別的反序列化
+    //可能失敗或產生不正確的結果。
+    val user = JSON.parseObject(json, User::class.java)
+
+    println(user)
+}
+</code></pre>
+
+<p>此快速修復會在受影響的模組中新增 <code>kotlin-reflect</code> 相依項。</p>
+
+<p><code>build.gradle.kts</code> 中的快速修復結果：</p>
+
+<pre><code lang="kotlin">
+// 檔案：build.gradle.kts
+dependencies {
+    implementation("com.alibaba.fastjson2:fastjson2:2.0.63")
+    // 或 implementation("com.alibaba.fastjson2:fastjson2-kotlin:2.0.63")
+
+    implementation("org.jetbrains.kotlin:kotlin-reflect:$kotlin_version") // 通過快速修復新增
+}
+</code></pre>
+
+<p><code>pom.xml</code> 中的快速修復結果：</p>
+
+<pre><code lang="xml">
+// 檔案：pom.xml
+&lt;dependencies&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;com.alibaba.fastjson2&lt;/groupId&gt;
+        &lt;artifactId&gt;fastjson2&lt;/artifactId&gt;
+        &lt;version&gt;2.0.63&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;!-- 或 fastjson2-kotlin --&gt;
+
+    &lt;!-- 通過快速修復新增 --&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.jetbrains.kotlin&lt;/groupId&gt;
+        &lt;artifactId&gt;kotlin-reflect&lt;/artifactId&gt;
+        &lt;version&gt;${kotlin.version}&lt;/version&gt;
+    &lt;/dependency&gt;
+&lt;/dependencies&gt;
+</code></pre>
+</body>
+</html>

@@ -2,7 +2,7 @@
 <body>
 <p>報告 <code>for range</code> 迴圈內部的冗餘變數隱藏，例如 <code>x := x</code>，它之前被用於捕獲 Goroutine 或閉包的迴圈變數。</p>
 
-<p>從 Go 1.22 開始，每次 <code>for range</code> 迭代都使用一個新的迴圈變數。 因此，額外的 <code>x := x</code> 賦值不再改變行為，而且可以移除。</p>
+<p>從 Go 1.22 開始，每次 <code>for range</code> 迭代都使用一個新的迴圈變數。因此，額外的 <code>x := x</code> 賦值不再改變行為，而且可以移除。</p>
 
 <p><b>範例：</b></p>
 <pre><code>

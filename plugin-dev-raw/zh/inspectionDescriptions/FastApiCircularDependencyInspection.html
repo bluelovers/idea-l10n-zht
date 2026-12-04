@@ -1,0 +1,15 @@
+<html>
+<body>
+報告構成迴圈的 FastAPI <code>Depends()</code> 和 <code>Security()</code> 相依關係。
+<p>
+  迴圈相依鏈會導致 FastAPI 在應用程式啟動時引發 <code>RuntimeError</code>，因為一個相依項在尚未解析完成時無法進行解析。
+</p>
+<p><b>範例：</b></p>
+<pre><code>
+def dep_a(b=Depends(dep_b)): ...
+def dep_b(a=Depends(dep_a)): ...  # dep_a -&gt; dep_b -&gt; dep_a
+</code></pre>
+<!-- tooltip end -->
+<p>請通過移除一個相依關係或重構共享邏輯來打破迴圈。</p>
+</body>
+</html>

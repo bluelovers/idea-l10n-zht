@@ -1,0 +1,9 @@
+<html><body>
+將文字游標所在位置的表達式提取到一個在封閉語句正前方宣告的 <code>local</code> 中，這會將該表達式取代為對此區域變數的參照。
+<!-- tooltip end -->
+<pre><code>print(foo + bar)</code></pre>
+會變為
+<pre><code>local value = foo + bar
+print(value)</code></pre>
+根據需要重新命名引入的 <code>value</code>。
+</body></html>

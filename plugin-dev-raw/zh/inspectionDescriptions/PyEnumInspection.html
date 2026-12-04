@@ -35,5 +35,22 @@ class Pet(Enum):
     CAT = 1
     DOG: int = 2  # 不允許為枚舉成員使用類型註解
 </code></pre>
+<pre><code>
+from enum import Enum, unique
+
+
+class Mixin:
+    pass
+
+
+class Color(Enum, Mixin):  # 枚舉類別 'Enum' 必須是最後的基類別
+    _red_ = 1  # 名稱 '_red_' 為未來的 Enum 使用保留
+
+
+@unique
+class Size(Enum):
+    SMALL = 1
+    LITTLE = 1  # 唯一的枚舉成員 'LITTLE' 與 'SMALL' 具有相同的值
+</code></pre>
 </body>
 </html>

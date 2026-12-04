@@ -1,0 +1,14 @@
+<html>
+<body>
+報告隱式選擇其程序環境的 <code>GeneralCommandLine</code> 程式碼。
+<p>
+  <code>GeneralCommandLine</code> 可以從其可執行路徑或工作目錄中選擇非本地程序環境。
+  目標原生的可執行字串可以根據工作目錄進行此選擇。
+  對於 WSL 和 Dev Containers 中的專案而言，此行為較為脆弱。
+</p>
+<p>
+  當您必須使用 <code>GeneralCommandLine</code> 時，使用 <code>asNioPath()</code> 轉換 <code>EelPath</code>。
+  當執行環境已可用時，優先選擇 <code>EelExecApi</code>。
+</p>
+</body>
+</html>

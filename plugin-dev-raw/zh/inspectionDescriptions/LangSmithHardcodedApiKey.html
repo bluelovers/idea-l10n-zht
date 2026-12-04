@@ -1,0 +1,13 @@
+<html>
+<body>
+<p>
+  報告作為 <code>api_key=</code> 傳遞給 LangSmith <code>Client(...)</code> 的字串字面量。對 API 密鑰進行硬編碼存在泄露機密的風險；該密鑰應來自環境變數，例如 <code>LANGSMITH_API_KEY</code>。
+</p>
+<p><b>範例：</b></p>
+<pre><code lang="Python">
+from langsmith import Client
+
+client = Client(api_key="lsv2_sk_...")
+</code></pre>
+</body>
+</html>

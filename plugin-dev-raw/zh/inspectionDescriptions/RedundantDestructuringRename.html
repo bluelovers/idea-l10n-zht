@@ -1,0 +1,14 @@
+<html>
+<body>
+報告基於名稱的解構宣告，其中顯式變數重新命名與屬性名稱重複。
+<p><b>範例：</b></p>
+<pre><code>
+  data class Foo(val bar: String)
+  (val bar = bar) = Foo("")
+</code></pre>
+<p>該快速修復會移除冗餘的重新命名：</p>
+<pre><code>
+  (val bar) = Foo("")
+</code></pre>
+</body>
+</html>

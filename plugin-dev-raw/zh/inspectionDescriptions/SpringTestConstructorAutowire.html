@@ -1,0 +1,19 @@
+<html>
+<body>
+<p>當有效的 
+<code>@TestConstructor</code> 自動裝配模式為預設的 <code>ANNOTATED</code> 時，報告 <code>@SpringBootTest</code> 測試類別建構函式的未加注解的參數。</p>
+
+<p>在 <code>ANNOTATED</code> 模式下，Spring 僅注入帶有 <code>@Autowired</code>、<code>@Qualifier</code> 或 <code>@Value</code> 註解的建構函式參數，因此不會解析未加注解的參數，測試會在執行時失敗。
+使用 <code>@Autowired</code> 為該參數新增註解，或者通過 
+<code>@TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)</code> 注入整個類別。</p>
+
+<p><b>範例：</b></p>
+<pre><code>
+@SpringBootTest
+class MyTest {
+    // 報告 'service'：在預設 ANNOTATED 模式下，未自動裝配
+    MyTest(MyService service) { }
+}
+</code></pre>
+</body>
+</html>

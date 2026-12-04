@@ -1,0 +1,9 @@
+<html><body>
+將註解中的內聯 Luau 表類型提取為檔案頂部的 <code>type</code> 別名，並將檔案中每個相同的內聯實例取代為該別名。在 <code>.luau</code> 檔案的表類型中提供。
+<!-- tooltip end -->
+<pre><code>local p: { x: number, y: number } = t</code></pre>
+會變為
+<pre><code>type T = { x: number, y: number }
+
+local p: T = t</code></pre>
+</body></html>

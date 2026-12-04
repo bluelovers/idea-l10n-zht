@@ -1,0 +1,24 @@
+<html>
+<body>
+報告目標名稱為 <code>_</code> 的基於名稱的解構條目。
+由於 <code>_</code> 不可用，此類別條目僅提取一個值後就將其丟棄，移除它不會改變語意。
+<p><b>完整形式範例：</b></p>
+<pre><code>
+  data class Foo(val bar: String, val qux: Int)
+
+  (val _ = bar, val qux) = Foo("", 0)
+</code></pre>
+<p>該快速修復會移除冗餘的下劃線條目：</p>
+<pre><code>
+  (val qux) = Foo("", 0)
+</code></pre>
+<p><b>簡短形式範例</b>（啟用基於名稱的解構簡短形式時）：</p>
+<pre><code>
+  val (_ = bar, qux) = Foo("", 0)
+</code></pre>
+<p>會變為：</p>
+<pre><code>
+  val (qux) = Foo("", 0)
+</code></pre>
+</body>
+</html>

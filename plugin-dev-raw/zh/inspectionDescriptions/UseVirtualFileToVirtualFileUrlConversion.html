@@ -1,0 +1,8 @@
+<html>
+<body>
+報告從 <code>VirtualFile</code> 到 <code>VirtualFileUrl</code> 的轉換，這些轉換會繞過快取轉換 API。
+<p>
+  呼叫 <code>VirtualFileUrlManager.getOrCreateFromUrl(virtualFile.getUrl())</code> 會導致已提供的 <code>VirtualFile</code> 丟失。請在 Kotlin 中使用 <code>virtualFile.toVirtualFileUrl(virtualFileUrlManager)</code>，或在 Java 中使用 <code>VirtualFileUrls.toVirtualFileUrl(virtualFile, virtualFileUrlManager)</code>。這些 API 會保留該關聯，以便以後轉換回 <code>VirtualFile</code> 時能夠避免進行 VFS 尋找。
+</p>
+</body>
+</html>

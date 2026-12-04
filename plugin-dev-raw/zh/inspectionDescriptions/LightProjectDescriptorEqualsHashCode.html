@@ -1,0 +1,18 @@
+<html>
+<body>
+報告不覆寫 <code>equals()</code> 和 <code>hashCode()</code> 的測試專案檔案描述子和檔案描述子建置器（<code>com.intellij.testFramework.LightProjectDescriptor</code> 的子類別）。
+
+<p>
+  僅當之前使用的檔案描述子與當前測試請求的檔案描述子相等 (<code>equals()</code>) 時，輕量級測試才會重用已開啟的專案（請參閱 <code>com.intellij.testFramework.LightPlatformTestCase#doSetup</code>）。
+  使用預設身份 <code>equals()</code>，每個新建立的檔案描述子實例都被視為不同，這迫使整個專案重新設定，從而減緩測試速度。
+</p>
+<p>
+  請實作 <code>equals()</code> 和 <code>hashCode()</code>，或重用單個共享的檔案描述子實例（例如，一個 <code>static final</code> 欄位或一個 Kotlin <code>object</code>）。
+</p>
+
+<p>
+  不會報告在 <code>static</code> 欄位中發佈其自己的共享檔案描述子實例的類別。
+  無法將僅通過 <i>test</i> 類別的 <code>static final</code> 欄位參照的檔案描述子識別為重用，它們可能仍會被報告；因此該檢查預設停用。
+</p>
+</body>
+</html>

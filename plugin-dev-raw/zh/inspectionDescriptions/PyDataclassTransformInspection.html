@@ -1,0 +1,21 @@
+<html>
+<body>
+<p>報告根據 PEP 681 的定義，通過帶 <code>@dataclass_transform()</code> 裝飾的基類別、元類別或裝飾器所識別出的無效類別定義和用法。</p>
+<p>
+  檢測到的問題包括衝突的資料類別實參或手寫的雙下劃線方法、類別層次結構中不一致的 <code>frozen</code> 設定，以及同時指定 <code>default</code> 和 <code>default_factory</code> 的 <code>field(...)</code> 呼叫。
+</p>
+<p><b>範例：</b></p>
+<pre><code>
+from typing import dataclass_transform
+
+
+@dataclass_transform()
+class ModelBase:
+    ...
+
+
+class User(ModelBase):
+    name: str
+</code></pre>
+</body>
+</html>

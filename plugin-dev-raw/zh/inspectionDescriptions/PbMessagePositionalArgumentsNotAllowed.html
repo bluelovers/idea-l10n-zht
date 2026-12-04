@@ -1,0 +1,16 @@
+<html>
+<body>
+<p>
+  報告使用 Python 建立 Protobuf 訊息時使用的位置實參。
+</p>
+<p>
+  Protobuf 訊息建構函式僅接受與訊息欄位符合的關鍵字實參。
+  傳遞位置實參會在執行時導致 <code>TypeError</code>。
+</p>
+<p>範例：</p>
+<pre><code lang="Python">
+ProtoMessage("value")             # 不正確
+ProtoMessage(field_name="value")  # 正確
+</code></pre>
+</body>
+</html>

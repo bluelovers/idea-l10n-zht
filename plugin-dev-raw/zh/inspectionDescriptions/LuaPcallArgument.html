@@ -1,0 +1,4 @@
+<html><body>
+報告其函式實參本身即為呼叫的 <code>pcall</code>/<code>xpcall</code>：在 <code>pcall(load_config())</code> 中，內部呼叫在 <code>pcall</code> <em>之前</em>執行，因此其中發生的錯誤將在不受保護的情況下進行轉義，而 <code>pcall</code> 隨後會嘗試呼叫它返回的值。
+以同樣方式檢查 <code>xpcall</code> 的處理程式引數。快速修復會傳遞函式本身 (<code>pcall(f)</code>)，接合實參（<code>pcall(f, a, b)</code>、<code>pcall(obj.m, obj, x)</code>），或將呼叫包裝在匿名函式中。有意返回函式的呼叫（<code>make_handler()</code> 等工廠函式）是已知的誤報 — 先將結果賦給區域變數 (<code>local h = make_handler()</code>)，或者為該作用域停用檢查。
+</body></html>

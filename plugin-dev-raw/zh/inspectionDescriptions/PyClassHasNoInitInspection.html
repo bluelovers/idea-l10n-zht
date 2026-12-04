@@ -3,12 +3,12 @@
 <p>報告 Python 2 中的類別沒有<code>__init__</code> 方法且其父類別也沒有此方法的情況。</p>
 <p><b>範例：</b></p>
 <pre><code>
-class Book():
+class Book:
     pass
 </code></pre>
 <p>快速修復將新增 <code>__init__</code> 方法：</p>
 <pre><code>
-class Book():
+class Book:
     def __init__(self):
         pass
 </code></pre>

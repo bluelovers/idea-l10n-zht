@@ -1,0 +1,11 @@
+<html><body>
+在未記錄的函式宣告上方插入一個 EmmyLua 文檔框架：摘要行、每個參數的 <code>---@param</code> 存根，以及函式返回值時生成的 <code>---@return</code> 存根。插入點定位於摘要行。
+<!-- tooltip end -->
+<pre><code>函式 Cache:check(key, ItemClass)</code></pre>
+會變為
+<pre><code>---
+---@param key any
+---@param ItemClass any
+---@return any
+function Cache:check(key, ItemClass)</code></pre>
+</body></html>

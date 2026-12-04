@@ -1,0 +1,19 @@
+<html>
+<body>
+<p>報告使用標準 <code>dataclasses</code> 模組中的 <code>@dataclasses.dataclass</code> 裝飾的無效類別定義和用法。</p>
+<p>
+  檢測到的問題包括未使用 <code>default_factory</code> 的可變預設值、未使用 <code>__post_init__</code> 方法宣告的 <code>InitVar</code> 欄位、與宣告的僅初始化變數不符合的 <code>__post_init__</code> 簽名，以及衝突的 <code>dataclass</code> 實參或手寫的雙下劃線方法。
+</p>
+<p><b>範例：</b></p>
+<pre><code>
+import dataclasses
+
+
+@dataclasses.dataclass
+class FullName:
+    first: str
+    middle: str = ""
+    last: str
+</code></pre>
+</body>
+</html>

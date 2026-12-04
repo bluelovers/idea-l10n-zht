@@ -1,0 +1,7 @@
+<html>
+<body>
+報告在同一檔案中多次定義的表成員：建構函式欄位 (<code>check = "hello"</code>)、方法定義 (<code>function Cache:check()</code>) 和靜態賦值 (<code>Cache.check = …</code>) 都會寫入同一個表欄位，最後一次寫入的值會靜默覆蓋之前的值。靜態類型語言會將此情況視為重複成員並予以拒絕；在 Lua 中，較早的定義只會變得不可存取 — 或者，當函式被值覆蓋時，後續呼叫會在執行時失敗。
+<!-- tooltip end -->
+<p>在為此檢查設定的嚴重性級別，報告重新定義的函式和種類不符合（值 ↔ 函式）。資料欄位中的新值，例如 <code>box.value = 10</code>，是普通狀態，不會被報告。不報告方法內部對實例的修補 (<code>self.check = …</code>)。</p>
+</body>
+</html>

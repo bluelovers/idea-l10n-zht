@@ -1,0 +1,19 @@
+<html>
+<body>
+報告可被取代為完整值類別的資料類別。
+<p><b>範例：</b></p>
+<pre><code>
+data class User(val firstName: String, val lastName: String)
+</code></pre>
+<p>套用該快速修復後，同時選擇這兩個函式：</p>
+<pre><code>
+value class User(val firstName: String, val lastName: String) {
+    fun copy(firstName: String = this.firstName, lastName: String = this.lastName) = User(firstName, lastName)
+
+    operator fun component1(): String = firstName
+    operator fun component2(): String = lastName
+}
+</code></pre>
+
+</body>
+</html>

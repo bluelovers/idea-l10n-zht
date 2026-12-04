@@ -1,0 +1,10 @@
+<html>
+<body>
+<p>報告未指定此 IDE 檢查程式碼的 <code># type: ignore</code> 或 <code># pycharm: ignore</code> 註釋。
+  具有 <code>pycharm:</code> 命名空間的未知程式碼會通過其他檢查獲取報告。</p>
+<p>此類別註釋會禁止其所在行上的<b>所有</b>檢查。檔案前導註釋中的註釋會禁止檔案中的所有檢查。因此，它可能會隱藏隨後出現的問題。</p>
+<p>其他類型檢查器（如 mypy 的 <code>attr-defined</code>）的程式碼沒有指定此 IDE 的檢查。此類別註釋會獲得同樣的報告。</p>
+<p>使用中括號指定檢查程式碼，以僅禁止您接受的問題。例如，寫入 <code># type: ignore[unsupported-operator]</code> 或 <code># type: ignore[pycharm:PyTypeChecker]</code>。
+  對於程式碼行上的註釋，此快速修復將新增該行上問題的程式碼。</p>
+</body>
+</html>

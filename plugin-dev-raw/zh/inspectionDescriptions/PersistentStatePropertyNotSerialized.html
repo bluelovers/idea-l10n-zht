@@ -1,0 +1,66 @@
+<html>
+<body>
+報告持久狀態類別中某個存儲不會儲存的屬性。
+<p>將每個設定寫成以下兩種形式之一。</p>
+<ul>
+  <li><b>不可變狀態</b>。使屬性保持唯讀狀態，並將來自 
+<code>com.intellij.util.xmlb.annotations</code> 的存儲註解放在欄位上，例如 <code>@Property</code>、<code>@OptionTag</code>、<code>@Attribute</code>、<code>@XCollection</code> 或 <code>@XMap</code>。
+    在 Kotlin 程式碼中新增 <code>@JvmField</code>，以便註解作用於該欄位。
+    將此形式與 <code>SerializablePersistentStateComponent</code> 和 <code>data class</code> 一起使用。
+  </li>
+  <li><b>可變狀態</b>。將屬性設為 public 且可變。在 Kotlin 程式碼中使用 <code>var</code>，或在 Java 程式碼中使用 public 非 final 欄位。存儲會在沒有註解的情況下綁定此類別屬性。
+    將此形式與 <code>BaseState</code> 一起使用。
+  </li>
+</ul>
+<p>將存儲註解放在欄位上，而不是 getter 上。僅在 getter 上放置註解不會建立綁定，因為存儲需要 setter 才能將值載入回來。
+</p>
+<p>根據屬性類型選擇註解。為集合使用 <code>@XCollection</code>，為映射使用 <code>@XMap</code>，因為它們各自都說明了 XML 的結構。 <code>@Property</code> 適用於所有其他類型。
+</p>
+<p>當存儲必須跳過屬性時，使用來自 <code>com.intellij.util.xmlb.annotations</code> 的 <code>@Transient</code> 對其進行標記。
+</p>
+<p>任何其他形式的屬性看起來都正確，但存儲不會為其寫入任何內容。
+  每次 IDE 重啟後，該屬性將再次採用其預設值，使用者會丟失設定。
+  存儲不會發出警告，因此該缺陷會一直隱藏，直至使用者報告資料丟失。
+</p>
+<p><b>注意</b>：<code>com.intellij.configurationStore.Property</code> 是不同的註解。它包含描述，並且存儲不會因為它而儲存屬性。</p>
+<p>範例 (Kotlin)：</p>
+<pre><code lang="kotlin">
+@State(name = "MySettings", storages = [Storage("my.xml")])
+class MySettings : SerializablePersistentStateComponent&lt;MySettings.State&gt;(State()) {
+  data class State(
+    @JvmField val showTimestamp: Boolean = true,            // 錯誤：沒有存儲註解
+    @JvmField @Property val showSource: Boolean = true,      // 正確：不可變狀態
+  )
+}
+</code></pre>
+<pre><code lang="kotlin">
+class MyState : BaseState() {
+  var showTimestamp: Boolean = true // 正確：可變狀態
+}
+</code></pre>
+<p>範例 (Java)：</p>
+<pre><code lang="java">
+public final class State {
+  public final boolean showTimestamp = true; // 錯誤：final，且沒有存儲註解
+  public boolean showSource = true;          // 正確
+}
+</code></pre>
+<p>該檢查還接受另外兩種形式，因為上述規則不適用於它們：</p>
+<ul>
+  <li>具有 <code>@kotlinx.serialization.Serializable</code> 的類別的唯讀屬性。
+    <code>kotlinx.serialization</code> 會取代此類別的 Bean 綁定，並儲存唯讀屬性。
+    不要僅為了保留唯讀屬性而將此註解新增到現有狀態類別。
+    它以 JSON 形式寫入狀態，因此存儲無法讀取使用者已儲存的設定檔案。
+  </li>
+  <li>持有組件相依關係的成員，例如 <code>Project</code>、<code>CoroutineScope</code> 或 <code>Flow</code>。存儲無法寫入該類型的值，因此請將成員保留為唯讀狀態。
+  </li>
+</ul>
+<p>
+  該檢查僅報告存儲可以識別的成員。
+  它不會報告 Kotlin <code>private var</code> 或 <code>protected var</code> 屬性。
+</p>
+
+<!-- tooltip end -->
+<p><small>2026.3 版最新變化</small>
+</body>
+</html>

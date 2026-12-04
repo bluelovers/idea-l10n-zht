@@ -1,0 +1,7 @@
+<html>
+<body>
+<p>報告沒有點的 <code>patch()</code> 目標。</p>
+<p><code>patch()</code> 會取代物件的特性。沒有點的目標沒有父物件，因此無法對其進行修補動作。
+  應改為對模組的特性進行修補動作。例如，<code>patch("collections")</code> 無效，但 <code>patch("collections.OrderedDict")</code> 有效。</p>
+</body>
+</html>

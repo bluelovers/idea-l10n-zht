@@ -1,0 +1,14 @@
+<html>
+<body>
+報告對來自既不屬於宣告模組也未在註解中列出的類別，帶有 <code>@VisibleToClasses</code> 註解的 API 元素的參照。
+<p>
+  標有 <code>@VisibleToClasses({"com.example.Foo", "com.example.Bar"})</code> 的元素既可以從宣告該元素的整個 JPS 模組中使用（因為該註解隱含了 Kotlin <code>internal</code> 的可見性），也可以從列出的類別中使用（無論這些類別位於何處）。任何其他用法都是封裝違規，並作為錯誤報告。
+</p>
+<p>
+  當列出了包含某一用法的任何類別時，即允許該用法；因此，如果列出一個外層類別，則同樣允許其嵌套類別、內部類別、匿名類別和區域類別中的程式碼，以及其 lambda 和伴生物件中的程式碼。位於檔案頂層的 Kotlin 宣告屬於該檔案的 JVM 外觀類別：<code>foo.kt</code> 宣告 <code>FooKt</code>，除非該檔案帶有 <code>@file:JvmName</code> 註解。
+</p>
+<p>
+  限制會被繼承：<code>@VisibleToClasses</code> 註解可以放置在元素本身、它的包含類別或軟體套件的 <code>package-info.java</code> 中。
+</p>
+</body>
+</html>
