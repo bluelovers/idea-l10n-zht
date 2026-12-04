@@ -1,0 +1,4 @@
+<html><body>
+标记右操作数为真值常量字面量（字符串、数字、<code>true</code>），而左操作数是比较表达式或以比较表达式结尾的 <code>or</code>。 <code>key == "up" or "w"</code> 会解析为 <code>(key == "up") or "w"</code>，其条件始终为真，因为在 Lua 中，每个字符串和数字字面量都被视为真值 — 实际意图几乎总是 <code>key == "up" or key == "w"</code>。建议将条件重写为逐个比较各值。
+不会标记 <code>x = a or b</code> 这种设置默认值的惯用写法。
+</body></html>

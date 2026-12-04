@@ -1,0 +1,3 @@
+<html><body>
+报告 <code>local f = function() … f() … end</code>，其中的内部 <code>f</code> 并未引用正在声明的局部变量 — <code>local</code> 的作用域仅在其语句<em>之后</em>开始，因此初始化函数内部的名称绑定到外部或全局 <code>f</code>，递归函数静默调用错误的对象（或因 <code>nil</code> 而出错）。该快速修复会将其重写为<code>local function f() … end</code>，其名称在函数体内部的作用域中。
+</body></html>

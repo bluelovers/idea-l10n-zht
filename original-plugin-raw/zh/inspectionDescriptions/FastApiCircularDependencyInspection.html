@@ -1,0 +1,15 @@
+<html>
+<body>
+报告构成循环的 FastAPI <code>Depends()</code> 和 <code>Security()</code> 依赖关系。
+<p>
+  循环依赖链会导致 FastAPI 在应用程序启动时引发 <code>RuntimeError</code>，因为一个依赖项在尚未解析完成时无法进行解析。
+</p>
+<p><b>示例：</b></p>
+<pre><code>
+def dep_a(b=Depends(dep_b)): ...
+def dep_b(a=Depends(dep_a)): ...  # dep_a -&gt; dep_b -&gt; dep_a
+</code></pre>
+<!-- tooltip end -->
+<p>请通过移除一个依赖关系或重构共享逻辑来打破循环。</p>
+</body>
+</html>

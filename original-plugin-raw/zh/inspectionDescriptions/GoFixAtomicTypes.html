@@ -2,7 +2,7 @@
 <body>
 <p>报告使用了可被替换为类型化原子值的原始 <code>sync/atomic</code> 函数，例如 <code>atomic.AddInt64</code> 和 <code>atomic.LoadInt64</code>。</p>
 
-<p><code>atomic.Int64</code> 等类型化原子值使原子访问成为字段类型的一部分。 这有助于防止对同一值进行非原子访问，并避免 32 位平台上出现对齐问题。</p>
+<p><code>atomic.Int64</code> 等类型化原子值使原子访问成为字段类型的一部分。这有助于防止对同一值进行非原子访问，并避免 32 位平台上出现对齐问题。</p>
 
 <p><b>示例：</b></p>
 <pre><code>

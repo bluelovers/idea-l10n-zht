@@ -1,0 +1,53 @@
+<html>
+<body>
+报告每次访问时返回新可变对象的属性 getter。
+<p>
+包含可变对象的属性通常只保留一个对象。随后，每个调用方都读取并更改同一个对象。
+</p>
+<p>
+一个 getter 即可打破这一循环。它在每次访问时都会重新运行并返回一个新对象，这样一个调用方更改的对象便不会被其他调用方读取。
+</p>
+<p>
+该检查涵盖了协程对象 <code>Job</code>、<code>SupervisorJob</code>、
+<code>CompletableDeferred</code>、<code>CoroutineScope</code>、<code>MainScope</code>、
+<code>MutableStateFlow</code>、<code>MutableSharedFlow</code>、<code>Channel</code>、
+<code>Mutex</code> 和 <code>Semaphore</code> 。
+</p>
+<p>
+它还涵盖了 <code>mutableListOf</code> 或 <code>mutableMapOf</code> 等可变集合工厂。
+</p>
+<p>示例：</p>
+<pre><code>
+  class Service {
+      val job get() = Job()
+      val items get() = mutableListOf&lt;String&gt;()
+
+      fun add(value: String) {
+          items.add(value) // 丢失：这会写入一个新列表
+      }
+
+      fun stop() {
+          job.cancel() // 没有影响：这会取消一项新作业
+      }
+  }
+</code></pre>
+<p>要共享一个对象，请使用初始值设定项声明属性：</p>
+<pre><code>
+  class Service {
+      val job = Job()
+      val items = mutableListOf&lt;String&gt;()
+
+      fun add(value: String) {
+          items.add(value)
+      }
+
+      fun stop() {
+          job.cancel()
+      }
+  }
+</code></pre>
+<p>
+如果您想要一个工厂，请改用函数。 <code>newJob()</code> 之类的名称会向调用方展示意图。
+</p>
+</body>
+</html>

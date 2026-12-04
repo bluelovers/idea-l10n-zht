@@ -1,0 +1,19 @@
+<html>
+<body>
+<p>报告使用标准 <code>dataclasses</code> 模块中的 <code>@dataclasses.dataclass</code> 装饰的无效类定义和用法。</p>
+<p>
+  检测到的问题包括未使用 <code>default_factory</code> 的可变默认值、未使用 <code>__post_init__</code> 方法声明的 <code>InitVar</code> 字段、与声明的仅初始化变量不匹配的 <code>__post_init__</code> 签名，以及冲突的 <code>dataclass</code> 实参或手写的双下划线方法。
+</p>
+<p><b>示例：</b></p>
+<pre><code>
+import dataclasses
+
+
+@dataclasses.dataclass
+class FullName:
+    first: str
+    middle: str = ""
+    last: str
+</code></pre>
+</body>
+</html>

@@ -15,7 +15,7 @@ for (let i in a) {
 }
 </code></pre>
 
-<p>建议将整个循环替换为 <code>Object.keys()</code> 方法，或添加 <code>hasOwnProperty()</code> 检查。 应用快速修复后，代码如下所示：</p>
+<p>建议将整个循环替换为 <code>Object.keys()</code> 方法，或添加 <code>hasOwnProperty()</code> 检查。应用快速修复后，代码如下所示：</p>
 <pre><code>
 for (let i in a) {
   if (a.hasOwnProperty(i)) {

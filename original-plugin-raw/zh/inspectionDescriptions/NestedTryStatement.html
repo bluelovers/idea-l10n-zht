@@ -1,7 +1,8 @@
 <html>
 <body>
 报告嵌套的 <code>try</code> 语句。
-<p>嵌套的 <code>try</code> 语句可能会导致代码不清晰，并且可能会合并它们的 <code>catch</code> 和 <code>finally</code> 部分。
+嵌套的 <code>try</code> 语句可能导致代码难以理解。最好将内部的 <code>try</code> 语句提取为单独的方法，或将两条 try 语句合并为一条。
+本检查忽略了不带 catch 和 finally 块的嵌套 try-with-resources 语句，因为它们不太容易引起混淆。
   <!-- tooltip end -->
 </body>
 </html>

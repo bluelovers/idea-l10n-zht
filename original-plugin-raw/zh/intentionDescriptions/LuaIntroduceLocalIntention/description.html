@@ -1,0 +1,9 @@
+<html><body>
+将文本光标所在位置的表达式提取到一个在封闭语句正前方声明的 <code>local</code> 中，这会将该表达式替换为对此局部变量的引用。
+<!-- tooltip end -->
+<pre><code>print(foo + bar)</code></pre>
+会变为
+<pre><code>local value = foo + bar
+print(value)</code></pre>
+根据需要重命名引入的 <code>value</code>。
+</body></html>

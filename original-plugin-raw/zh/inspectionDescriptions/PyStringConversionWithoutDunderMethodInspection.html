@@ -1,6 +1,7 @@
 <html>
 <body>
-<p>当未定义 <code>__str__</code>、<code>__repr__</code> 或 <code>__format__</code> 的类型转换为字符串时，进行报告。 默认的字符串表示形式可能不适用于调试或显示目的。</p>
+<p>当未定义 <code>__str__</code>、<code>__repr__</code> 或 <code>__format__</code> 的类型转换为字符串时，进行报告。默认的字符串表示形式可能不适用于调试或显示目的。</p>
+<p>该检查不会报告某个类型来自没有运行时模块的类型存根的情况。此类存根通常会省略仅重写 <code>object</code> 类中对应方法的 <code>__str__</code> 和 <code>__repr__</code>，因此 IDE 无法确定类型定义的内容。</p>
 <p><b>示例：</b></p>
 <pre><code>
 class A:

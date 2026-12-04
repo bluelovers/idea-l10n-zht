@@ -1,0 +1,21 @@
+<html>
+<body>
+<p>报告根据 PEP 681 的定义，通过带 <code>@dataclass_transform()</code> 装饰的基类、元类或装饰器所识别出的无效类定义和用法。</p>
+<p>
+  检测到的问题包括冲突的数据类实参或手写的双下划线方法、类层次结构中不一致的 <code>frozen</code> 设置，以及同时指定 <code>default</code> 和 <code>default_factory</code> 的 <code>field(...)</code> 调用。
+</p>
+<p><b>示例：</b></p>
+<pre><code>
+from typing import dataclass_transform
+
+
+@dataclass_transform()
+class ModelBase:
+    ...
+
+
+class User(ModelBase):
+    name: str
+</code></pre>
+</body>
+</html>

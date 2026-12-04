@@ -1,0 +1,14 @@
+<html>
+<body>
+<p>报告引用时未加上必需 <code>#</code> 前缀的缓存注解 SpEL 变量。</p>
+
+<p>在运行时，Spring 会根据 <code>CacheExpressionRootObject</code> 评估 <code>@Cacheable</code> / <code>@CachePut</code> / <code>@CacheEvict</code> SpEL。 <code>#result</code>、<code>#root</code>、<code>#aN</code> / <code>#pN</code> 和方法形参等隐式变量仅在存在前导 <code>#</code> 时解析。
+裸形式被视为对根对象的属性查找，并且失败时显示<i>“无法在类型为 'CacheExpressionRootObject' 的对象上找到属性或字段 '…'”</i>。</p>
+
+<p><b>示例：</b></p>
+<pre><code lang="java">
+@Cacheable(condition = "result.companies.empty")   // 缓存 SpEL 变量 'result' 必须加上前缀 #
+@Cacheable(condition = "#result.companies.empty")  // 正确
+</code></pre>
+</body>
+</html>

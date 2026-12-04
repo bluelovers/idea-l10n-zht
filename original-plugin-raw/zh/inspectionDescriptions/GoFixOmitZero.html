@@ -3,7 +3,7 @@
 <p>报告在结构体型字段中使用 <code>,omitempty</code> 的 JSON 结构体标记。</p>
 <p>对于结构体值，<code>,omitempty</code> 不会省略该字段，因为结构体值绝不会为 <code>nil</code>。</p>
 <p>在 Go 1.24 及更高版本中，当结构体值为零值时，<code>,omitzero</code> 会省略该字段。</p>
-<p><b>注意</b>：将 <code>,omitempty</code> 替换为 <code>,omitzero</code> 是一种行为改变。 如果该字段以前一直存在，则可以省略该字段。</p>
+<p><b>注意</b>：将 <code>,omitempty</code> 替换为 <code>,omitzero</code> 是一种行为改变。如果该字段以前一直存在，则可以省略该字段。</p>
 
 <p><b>示例：</b></p>
 <pre><code>

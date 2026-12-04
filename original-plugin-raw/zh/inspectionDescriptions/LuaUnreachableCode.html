@@ -1,0 +1,3 @@
+<html><body>
+报告在同一块中位于无条件 <code>return</code>、<code>break</code> 或 <code>goto</code> 之后，永远无法执行的语句。如果块在跳转语句之后包含 <code>::label::</code>，则不处理，因为其他位置的 <code>goto</code> 可能跳转到该标签。该快速修复会删除无效语句。
+</body></html>

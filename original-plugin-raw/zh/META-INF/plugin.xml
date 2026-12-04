@@ -1,7 +1,7 @@
 <idea-plugin allow-bundled-update="true">
   <id>com.intellij.zh</id>
-  <version>262.9437.145</version>
-  <idea-version since-build="262.9437.145" until-build="262.9437.145" />
+  <version>263.7307.348</version>
+  <idea-version since-build="263.7307" until-build="263.*" />
   <name>Chinese (Simplified) Language Pack / 中文语言包</name>
   <category>IDE Localization</category>
   <vendor>JetBrains</vendor>
@@ -33,6 +33,9 @@
       <a target="_blank" href="https://blog.jetbrains.com/zh-hans/idea/2020/10/intellij-idea-chinese-2/">2020年 10月 30日</a>（版本更新）<br>
       <a target="_blank" href="https://blog.jetbrains.com/zh-hans/2020/06/10/intellij-idea-language-pack/">2020 年 6 月 10 日</a>（安装配置及反馈提交指南）<br>
       <a target="_blank" href="https://blog.jetbrains.com/zh-hans/2020/05/11/jetbrains-chinese/">2020 年 5 月 11 日</a>（中文化插件发布）]]></change-notes>
+  <dependencies>
+    <module name="intellij.platform.core" />
+  </dependencies>
   <depends>com.intellij.modules.platform</depends>
   <extensions defaultExtensionNs="com.intellij">
     <languageBundle locale="zh-CN" displayName="Chinese (Simplified) 简体中文" />

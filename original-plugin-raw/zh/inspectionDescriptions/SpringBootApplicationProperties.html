@@ -22,14 +22,14 @@ logging.file.path=${path}
 </code></pre>
 
 <p>
-  如果 <code>spring-configuration-metadata.json</code> 中未定义配置键，您可以应用创建 <code>META-INF/spring-additional-configuration-metadata.json</code> 文件并定义必要键的“定义配置键”快速修复。</p>
+  如果未在 <code>spring-configuration-metadata.json</code> 中定义配置键，可以应用“定义配置键”快速修复，该快速修复会创建 <code>META-INF/additional-spring-configuration-metadata.json</code> 文件并定义必要的键。</p>
 
 <p><b>示例：</b></p>
 <pre><code>
 new.key=value #报告 '无法解析配置属性 'new.key''
 </code></pre>
 
-<p>应用该快速修复后，以下内容将添加到 <code>META-INF/spring-additional-configuration-metadata.json</code> 中：</p>
+<p>应用该快速修复后，以下内容将添加到 <code>META-INF/additional-spring-configuration-metadata.json</code> 中：</p>
 <pre><code lang="JSON">
 {
   "properties": [

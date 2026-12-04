@@ -1,0 +1,12 @@
+<html>
+<body>
+报告对无法解析为任何局部变量、形参或项目范围全局变量（包括库/生成的绑定全局变量，例如引擎 API）的纯全局函数的调用。
+<p>
+  在 Lua 中，调用 <code>nil</code> 全局变量总会导致运行时错误 (<code>attempt to call a nil value</code>)，因此该检查通常会标记拼写错误 &mdash; 例如将 <code>msg.post(".", "acquire_input_focus")</code> 误写为 <code>post(".", "acquire_input_focus")</code>。
+</p>
+<p>
+  仅报告纯名称调用 (<code>foo()</code>)；不报告成员调用 (<code>x.foo()</code>)。
+  对于由 IDE 未建模的主机注入的全局变量，可以通过 <code>LuaEnvironmentProvider</code> 进行声明，以消除警告。
+</p>
+</body>
+</html>

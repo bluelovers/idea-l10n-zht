@@ -1,0 +1,12 @@
+<html><body>
+将函数的位置形参转换为单个选项表形参：函数体会获得一段 <code>local a, b = opts.a, opts.b</code> 的前置代码，并且每个调用点都会从 <code>f(x, y)</code> 重写为 <code>f{ a = x, b = y }</code>。在具有两个或更多形参且不含 vararg 的函数声明头上提供。
+<!-- tooltip end -->
+<pre><code>function draw(x, y) ... end
+draw(1, 2)</code></pre>
+会变为
+<pre><code>function draw(opts)
+    local x, y = opts.x, opts.y
+    ...
+end
+draw{ x = 1, y = 2 }</code></pre>
+</body></html>

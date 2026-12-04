@@ -1,0 +1,17 @@
+<html>
+<body>
+<p>当 <code>if</code> 表达式的 <code>then</code> 和 <code>else</code> 分支执行相同的代码时，报告该表达式。</p>
+<p>该快速修复会移除 <code>if</code> 并保留该分支的一个副本。
+  如果评估该条件可能会产生副作用，该快速修复会被标记为可能改变语义。</p>
+<!-- tooltip end -->
+<p><b>示例：</b></p>
+<pre><code>
+  fun answer(useDefault: Boolean): Int =
+      if (useDefault) 42 else 42
+</code></pre>
+<p>应用快速修复后：</p>
+<pre><code>
+  fun answer(useDefault: Boolean): Int = 42
+</code></pre>
+</body>
+</html>

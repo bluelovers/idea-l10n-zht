@@ -1,17 +1,23 @@
 <html>
 <body>
-报告使用了在远程 Eel 环境下可能效率较低的标准 Java I/O 操作的情况。
+向 IJent 报告可能需要进行多次 RPC 往返转换的标准文件操作。
 
 <p>
-  在进行远程开发时，由于网络通信开销较大，像 Files.readAllBytes() 这样的标准 Java I/O 操作可能效率较低。 此检查建议使用专为远程开发场景设计的优化版 Eel API 替代方案。
+  对于 WSL 或 Dev Container 中的文件，NIO 可以将操作委托给 IJent。
+  某些标准操作需要连续调用几次 RPC。
+</p>
+
+<p>
+  <code>EelFiles</code> 和 <code>EelFileUtils</code> 为本地文件和其他环境中的文件提供了替代方案。
+  当 IJent 执行操作时，这些替代方案可以减少 RPC 的调用次数。
 </p>
 
 <p>示例：</p>
 <pre><code>
-// 对于远程开发效率较低：
+// 当 IJent 执行此操作时，可能需要进行多次 RPC 往返转换：
 byte[] data = Files.readAllBytes(path);
 
-// 优化版 Eel API：
+// 优化后的操作调用的 RPC 次数更少：
 byte[] data = EelFiles.readAllBytes(path);
 </code></pre>
 </body>

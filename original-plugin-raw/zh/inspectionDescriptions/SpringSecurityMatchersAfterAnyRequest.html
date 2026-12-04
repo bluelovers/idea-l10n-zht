@@ -2,7 +2,7 @@
 <body>
 <p>报告在 <code>authorizeHttpRequests</code> / <code>authorizeRequests</code> 块中 <code>anyRequest()</code> <b>之后</b>链接的请求匹配器注册（<code>requestMatchers</code>、<code>mvcMatchers</code>、<code>antMatchers</code>、<code>regexMatchers</code>）。</p>
 
-<p><code>anyRequest()</code> 必须为授权链中的最后一个匹配器。 在它之后配置另一个匹配器会导致 Spring Security 在启动时失败，并出现 <code>Can't configure requestMatchers after anyRequest</code>。</p>
+<p><code>anyRequest()</code> 必须为授权链中的最后一个匹配器。在它之后配置另一个匹配器会导致 Spring Security 在启动时失败，并出现 <code>Can't configure requestMatchers after anyRequest</code>。</p>
 
 <p><b>不正确：</b></p>
 <pre><code>

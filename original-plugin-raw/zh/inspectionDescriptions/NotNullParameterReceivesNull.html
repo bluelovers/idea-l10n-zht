@@ -1,0 +1,25 @@
+<html>
+<body>
+报告某个调用点向其传递 <code>null</code> 字面量的非 null 形参。
+<p>示例：</p>
+<pre><code>class Greeter {
+  void greet(@NotNull String name) {
+    System.out.println("Hello, " + name);
+  }
+
+  void run() {
+    greet(null); // 报告了 'name'
+  }
+}</code></pre>
+<p>
+  此类调用违反了该形参的非 null 约定。要么实参必须变为非 null，要么形参必须接受 <code>null</code>。
+</p>
+<p><b>导航到 'null' 实参用法</b>快速修复显示了所有此类调用点。</p>
+<p>
+  该检查必须在整个项目中搜索调用点，因此仅在编辑器中有效。
+  它在批处理模式下不报告任何内容。在批处理模式下，您仍会收到<b>为 null 性和数据流问题</b>检查所生成的调用点报告。
+</p>
+<!-- tooltip end -->
+<p><small>2026.3 版最新变化</small></p>
+</body>
+</html>

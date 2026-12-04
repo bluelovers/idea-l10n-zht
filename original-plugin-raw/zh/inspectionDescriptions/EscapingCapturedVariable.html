@@ -1,0 +1,24 @@
+<html>
+<body>
+报告被转义 lambda 捕获的可变局部变量 (<code>var</code>)，即在封闭函数完成后可能运行的 lambda，如传递给 <code>lazy</code>、<code>launch</code> 等的 lambda。
+<p>
+    Lambda 通过引用捕获局部变量，因此如果在 lambda 运行之前对变量重新赋值，lambda 会观察新值，而不是捕获时的值。由于捕获操作与重新赋值操作在代码中通常相距较远这会导致某些错误很难被发现。
+</p>
+<p><b>示例：</b></p>
+<pre><code>
+  var seed = 3
+  val deferred = lazy { seed * 2 } // 在此处捕获 'seed'
+  seed = 4
+  println(deferred.value) // 打印 8，而不是 6
+</code></pre>
+<p>为了设定明确的时间，创建一个带有快照的新 <code>val</code></p>
+<pre><code>
+  var seed = 3
+  val snapshot = seed
+  val deferred = lazy { snapshot * 2 }
+  seed = 4
+  println(deferred.value) // 打印 6
+</code></pre>
+<!-- tooltip end -->
+</body>
+</html>

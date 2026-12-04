@@ -1,0 +1,14 @@
+<html><body>
+将仅包含另一条 <code>if</code> 的 <code>if</code> 合并为一个使用 <code>and</code> 连接的单一测试。
+<!-- tooltip end -->
+<pre><code>if a then
+    if b then
+        doWork()
+    end
+end</code></pre>
+会变为
+<pre><code>if a and b then
+    doWork()
+end</code></pre>
+仅在外层 <code>if</code> 没有 <code>elseif</code> 或 <code>else</code>，且其主体是单个同样简单的内部 <code>if</code> 语句时，才提供此修正。
+</body></html>

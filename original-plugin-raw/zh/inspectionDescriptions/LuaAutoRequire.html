@@ -1,0 +1,8 @@
+<html>
+<body>
+报告无法解析为任何局部变量、形参或项目范围全局变量，但与可通过 <code>require</code> 加载的Lua 模块文件匹配的名称。
+<p>
+  在 Lua 中，普通文件中的声明只能通过 <code>require("module")</code> 访问（只有真正的全局变量才在项目范围内可见）。引用此类符号时，此检查会建议在文件顶部添加 <code>local &lt;name&gt; = require("&lt;module&gt;")</code> — 相当于 Lua 中的自动导入。
+</p>
+</body>
+</html>

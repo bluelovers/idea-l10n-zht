@@ -1,0 +1,3 @@
+<html><body>
+报告类型注解与 Luau 根据初始化函数推断出的类型完全一致的 <code>local x: T = e</code>，因为显式编写该注解没有额外作用 — <code>local n: number = 1</code> 可被简化为 <code>local n = 1</code>。仅对能够精确推断值类型的普通基元类型触发检查；不处理表、联合类型、可选类型以及用户/引擎类型。
+</body></html>

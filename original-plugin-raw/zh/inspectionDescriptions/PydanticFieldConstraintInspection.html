@@ -1,0 +1,14 @@
+<html>
+<body>
+<p>报告传递给 Pydantic 模型构造函数且违反了 <code>Field</code> 限制的实参。</p>
+<p><b>示例：</b></p>
+<pre><code>
+from pydantic import BaseModel, Field
+
+class User(BaseModel):
+    age: int = Field(gt=0)
+
+User(age=-1)  # violates gt=0
+</code></pre>
+</body>
+</html>

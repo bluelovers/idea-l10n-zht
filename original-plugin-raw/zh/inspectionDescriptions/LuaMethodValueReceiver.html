@@ -1,0 +1,13 @@
+<html>
+<body>
+报告使用 <code>:</code> 声明 (<code>function Engine:get(&hellip;)</code>) 却在使用时未提供接收者的方法。
+<p>报告以下两种情况：</p>
+<ul>
+  <li>通过 <code>.</code> 调用且未传入任何实参 (<code>Service.run()</code>)。方法未获得接收者，因此其方法体中的 <code>self</code> 为 <code>nil</code>。这属于错误。</li>
+  <li>将方法作为普通值进行赋值 (<code>self.check = Engine.get</code>)。新的字段失去了接收者绑定，因此之后通过该字段调用时，会将其他对象作为 <code>self</code> 传入。这是 koreader 猴子补丁的 bug 类。此情况报告为弱警告。</li>
+</ul>
+使用 <code>.</code> 声明的函数没有隐式接收者，因此不会报告。
+<!-- tooltip end -->
+<p>要保留接收者，请使用 <code>:</code> 调用方法 (<code>Service:run()</code>)、将接收者作为第一个实参传入 (<code>Service.run(Service)</code>)，或将该值包装在闭包中 (<code>self.check = function(...) return Engine:get(...) end</code>)。</p>
+</body>
+</html>

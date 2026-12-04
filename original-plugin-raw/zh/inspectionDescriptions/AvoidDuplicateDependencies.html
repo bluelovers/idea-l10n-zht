@@ -7,7 +7,12 @@
 dependencies {
     implementation("com.google.guava:guava:32.1.2-jre") // 将报告此行，因为下方有一个完全重复的行
     implementation("com.google.guava:guava:32.1.2-jre") // 将报告此行，因为上方有一个完全重复的行
-    api("com.google.guava:guava:32.1.2-jre") // 也将报告此行，因为可以通过另一个配置获取此行
+}
+</code></pre>
+<pre><code lang="kotlin">
+dependencies {
+    api("com.google.guava:guava:32.1.2-jre")
+    implementation("com.google.guava:guava:32.1.2-jre") // 将报告此行，因为上方的超级配置中有一个重复项
 }
 </code></pre>
 <p><b>移除完全重复项的快速修复示例：</b></p>
@@ -27,6 +32,6 @@ dependencies {
 </code></pre>
 
 <p><a
-  href="https://docs.gradle.org/9.3.0/userguide/best_practices_dependencies.html#avoid_duplicate_dependencies">此处</a>介绍了最佳做法。</p>
+  href="https://docs.gradle.org/9.7.0/userguide/best_practices_dependencies.html#avoid_duplicate_dependencies">此处</a>介绍了最佳做法。</p>
 </body>
 </html>

@@ -1,0 +1,58 @@
+<html>
+<body>
+<h2>Pydantic 数据类/模型配置问题</h2>
+
+<p>
+  报告通过 PEP&nbsp;681 <code>dataclass_transform</code> 机制发现的 <code>pydantic</code> 数据类和模型的不正确或不安全配置。
+</p>
+
+<p>
+  该检查目前可以检查以下内容：
+</p>
+
+<ul>
+  <li>
+    <b>无效的验证配置</b>：
+<code>validate_by_alias</code> 和 <code>validate_by_name</code> 均设为
+<code>False</code>（例如，通过 <code>model_config</code> 或 <code>__pydantic_config__</code>），这会在验证过程中禁用所有字段匹配。
+  </li>
+  <li>
+    <b>改变冻结的 Pydantic 字段</b>：
+对 Pydantic 模型和数据类中用 <code>Field(frozen=True)</code> 声明的特性进行赋值或删除。
+  </li>
+</ul>
+
+<h3>示例</h3>
+
+<p><b>无效的验证配置</b></p>
+<pre><code>
+from pydantic import BaseModel, ConfigDict
+
+class User(BaseModel):
+    model_config = ConfigDict(
+        validate_by_alias=False,
+        validate_by_name=False,  # &lt;-- 两个标志均设为 False：已报告
+    )
+
+    name: str
+    username: str
+    </code></pre>
+
+<p><b>改变冻结的字段</b></p>
+<pre><code>
+from pydantic import BaseModel, Field
+
+class User(BaseModel):
+    id: int = Field(frozen=True)
+    name: str
+
+user = User(id=1, name="Jane")
+user.id = 2      # &lt;-- 写入冻结的字段：已报告
+del user.id      # &lt;-- 删除冻结的字段：已报告
+    </code></pre>
+
+<p>
+  您可以在 <b>Settings | Editor | Inspections</b>（设置 | 编辑器 | 检查）对话框中禁用此检查或更改其严重性。
+</p>
+</body>
+</html>

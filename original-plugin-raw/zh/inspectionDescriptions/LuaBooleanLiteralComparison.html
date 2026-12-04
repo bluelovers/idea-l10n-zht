@@ -1,0 +1,3 @@
+<html><body>
+报告与布尔字面量的比较：<code>x == true</code>、<code>x == false</code>、<code>x ~= true</code>、<code>x ~= false</code>（操作数顺序不限）。在 Lua 中，这些比较并非真值测试 — 对于被视为真的非布尔值（<code>1</code>、<code>"yes"</code>），<code>x == true</code> 的结果为 false；<code>x == false</code> 不会匹配 <code>nil</code>，而 <code>not x</code> 则会同时匹配 <code>nil</code> 和 <code>false</code>。仅当已知非字面量操作数为布尔值时，才提供替换快速修复 (<code>x</code> / <code>not x</code>)，否则重写会改变非布尔值的行为。如果有意区分 <code>nil</code> 与 <code>false</code>，请保留原比较表达式，或禁止该检查。
+</body></html>

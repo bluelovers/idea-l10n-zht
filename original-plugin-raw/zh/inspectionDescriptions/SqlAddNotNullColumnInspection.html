@@ -5,7 +5,7 @@
 <pre><code>CREATE TABLE foo (a INT, b  INT)
 
 ALTER TABLE foo ADD c INT NOT NULL;</code></pre>
-<p>默认情况下，列包含 NULL 值。 在示例中，我们使用 NOT NULL 约束强制列不接受 NULL 值。
+<p>默认情况下，列包含 NULL 值。在示例中，我们使用 NOT NULL 约束强制列不接受 NULL 值。
   如果我们禁止使用 NULL 值，则必须设置 SQL 在创建新记录时可以使用的 DEFAULT 值。
 </p>
 <pre><code>ALTER TABLE foo ADD c INT NOT NULL DEFAULT 42;</code></pre>

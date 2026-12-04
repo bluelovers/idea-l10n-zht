@@ -1,0 +1,21 @@
+<html>
+<body>
+报告可被转换为集合构建器调用的集合串联。
+<p>该快速修复会将链式 <code>+</code> 和 <code>-</code> 集合操作替换为 <code>buildList</code> 或 <code>buildSet</code>。</p>
+<p><b>示例：</b></p>
+<pre><code>
+fun test(): List&lt;Int&gt; {
+    return listOf(1, 2) + listOf(3, 4)
+}
+</code></pre>
+<p>在应用快速修复后：</p>
+<pre><code>
+fun test(): List&lt;Int&gt; {
+    return buildList {
+        addAll(listOf(1, 2))
+        addAll(listOf(3, 4))
+    }
+}
+</code></pre>
+</body>
+</html>

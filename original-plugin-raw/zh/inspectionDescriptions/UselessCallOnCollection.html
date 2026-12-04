@@ -7,7 +7,7 @@
         只有在类型不同于结果类型的接收者上调用时，<code>filterNotNull()</code> 或 <code>filterIsInstance</code> 这类函数才有意义。
         在其他情况下，可以忽略此类调用，因为结果将相同。</li>
     <li><b>冗余的 <code>mapNotNull</code> 调用</b>（及其变体）。
-        如果转换结果已保证为非空类型，则 <code>mapNotNull</code> 冗余。 在这种情况下，可以去掉 <code>NotNull</code> 后缀（例如 <code>mapNotNull</code> → <code>map</code>）。</li>
+        如果转换结果已保证为非空类型，则 <code>mapNotNull</code> 冗余。在这种情况下，可以去掉 <code>NotNull</code> 后缀（例如 <code>mapNotNull</code> → <code>map</code>）。</li>
 </ul>
 <p>可以通过快速修复来省略冗余调用，或将其替换为更简单的替代方案。</p>
 <p>示例：</p>

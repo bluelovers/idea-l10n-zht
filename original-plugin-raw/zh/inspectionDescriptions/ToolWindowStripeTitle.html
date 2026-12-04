@@ -1,0 +1,24 @@
+<html>
+<body>
+报告不在平台为工具窗口读取的捆绑包中的 <code>toolwindow.stripe.*</code> 键。
+<p>
+  平台通过工具窗口 ID 构建键。它会添加前缀 <code>toolwindow.stripe.</code>，并用下划线替换每个空格。例如，工具窗口 <code>Version Control</code> 需要键 <code>toolwindow.stripe.Version_Control</code>。如果键缺失，条纹按钮会静默显示 ID。
+</p>
+<p>
+  平台仅从一个捆绑包中读取键：
+</p>
+<ul>
+  <li>对于核心插件，它会读取 <code>messages.IdeBundle</code>。</li>
+  <li>对于其他每个插件，它会读取声明工具窗口的描述符的 <code>&lt;resource-bundle&gt;</code>。内容模块不会继承其插件的捆绑包。
+    <code>&lt;depends config-file&gt;</code> 描述符会继承它，除非该描述符声明自己的捆绑包。
+  </li>
+</ul>
+<p>
+  要修正此问题，请将键移到该捆绑包中。
+  如果描述符没有声明捆绑包，请声明模块的捆绑包，并将键移动到其中。
+</p>
+<p>
+  该检查不会报告工厂函数在 <code>ToolWindowFactory.init()</code> 中设置条纹标题的工具窗口。
+</p>
+</body>
+</html>

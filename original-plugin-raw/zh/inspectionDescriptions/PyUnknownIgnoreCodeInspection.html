@@ -1,0 +1,8 @@
+<html>
+<body>
+<p>报告 <code># type: ignore</code> 或 <code># pycharm: ignore</code> 注释中未指定任何检查的 PyCharm 代码。</p>
+<p>PyCharm 代码具有 <code>pycharm:</code> 命名空间，例如 <code># type: ignore\[pycharm:unsupported-operatr]</code>，或者位于 <code># pycharm: ignore</code> 注释中。未指定检查项名称的代码不会禁止任何检查。</p>
+<p>不报告 <code># type: ignore</code> 中的纯代码，例如 mypy 的 <code>attr-defined</code>，因为其他类型检查器会在此处使用自己的代码。也不会报告以 <code>Py</code> 和大写字母开头的名称，因为它可能指定其他版本或已禁用插件中的检查。</p>
+<p>该快速修复会移除未知代码。如果移除后仅剩其他类型检查器的代码，则不提供此修复，因为这类注释会禁止其所在行的所有检查。</p>
+</body>
+</html>

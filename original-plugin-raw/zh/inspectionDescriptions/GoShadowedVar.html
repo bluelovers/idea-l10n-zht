@@ -7,7 +7,7 @@
     for i := 0; i &lt; len(nums); i++ {
     }
   }</code></pre>
-<p>嵌入循环中的 <code>i</code> 变量被隐藏。 要去除隐藏，请考虑重命名嵌入循环中的变量。</p>
+<p>嵌入循环中的 <code>i</code> 变量被隐藏。要去除隐藏，请考虑重命名嵌入循环中的变量。</p>
 <pre><code>for i := 0; i &lt; len(nums); i++ {
     for j := 0; j &lt; len(nums); j++ {
     }

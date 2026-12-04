@@ -1,0 +1,7 @@
+<html><body>
+将 Luau 反引号插值字符串转换为 <code>..</code> 串联。每个插值占位符都会被包装在 <code>tostring(...)</code> 中，以符合插值语义，除非其值已经是字符串或数字。
+<!-- tooltip end -->
+<pre><code>`Hello {name}!`</code></pre>
+会变为
+<pre><code>"Hello " .. tostring(name) .. "!"</code></pre>
+</body></html>

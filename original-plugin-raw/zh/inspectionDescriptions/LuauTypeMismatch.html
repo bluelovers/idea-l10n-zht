@@ -1,0 +1,11 @@
+<html><body>
+报告无法赋给其声明类型的 Luau 值：
+<ul>
+<li>带有类型的 <code>local x: T = e</code> 初始化函数 — <code>local n: number = "text"</code>；</li>
+<li>一个 <code>return</code> 值与函数的声明返回值类型不匹配 — <code>function f(): number return "s" end</code>;</li>
+<li>字面量调用实参与形参的声明类型不匹配 — <code>f(1)</code>，其中 <code>f</code> 接收 <code>string</code> 类型的形参；</li>
+<li>两个不相关类型之间的强制转换 <code>e :: T</code> — <code>"text" :: number</code>。</li>
+</ul>
+为避免在类型引擎功能尚有限时产生误报，仅当<b>两侧</b>均为精确已知的基元类型时才会触发检查（使用 <code>T?</code> 可允许 <code>nil</code>）；不处理用户类型、引擎类型、调用、变量、联合类型、表结构和多个返回值。
+完整类型引擎将提供更全面的可赋值性检查。
+</body></html>

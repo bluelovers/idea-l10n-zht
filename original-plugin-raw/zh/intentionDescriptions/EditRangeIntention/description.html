@@ -1,7 +1,10 @@
 <html>
 <body>
-可以添加 <code>@Range</code> 注解或编辑它的值。
+在单独的 <code>annotations.xml</code> 文件中添加或编辑 <code>@Range</code> 注解。
 <code>@Range</code> 注解可以添加到方法形参、字段或方法返回值中，并被静态分析工具（例如检查）用于验证代码。
-<p>可以为 <code>long</code>、<code>int</code>、<code>short</code>、<code>char</code> 或 <code>byte</code> 类型的值指定范围。 通过指定下限 <code>from</code>（包含）和上限 <code>to</code>（包含）来定义范围。</p>
+<p>可以为 <code>long</code>、<code>int</code>、<code>short</code>、<code>char</code> 或 <code>byte</code> 类型的值指定范围。通过指定下限 <code>from</code>（包含）和上限 <code>to</code>（包含）来定义范围。</p>
+<p>
+  此意图可用于库代码。要为项目代码启用此意图，请使用<a href="settings://preferences.sourceCode.JAVA?Use%20external%20annotations">设置 | 编辑器 | 代码样式 | Java | 代码生成</a>下的<em>使用外部注解</em>选项。
+</p>
 </body>
 </html>

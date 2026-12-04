@@ -1,0 +1,19 @@
+<html>
+<body>
+报告可被替换为完整值类的数据类。
+<p><b>示例：</b></p>
+<pre><code>
+data class User(val firstName: String, val lastName: String)
+</code></pre>
+<p>应用该快速修复后，同时选择这两个函数：</p>
+<pre><code>
+value class User(val firstName: String, val lastName: String) {
+    fun copy(firstName: String = this.firstName, lastName: String = this.lastName) = User(firstName, lastName)
+
+    operator fun component1(): String = firstName
+    operator fun component2(): String = lastName
+}
+</code></pre>
+
+</body>
+</html>

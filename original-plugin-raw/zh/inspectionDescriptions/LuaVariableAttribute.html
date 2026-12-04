@@ -1,0 +1,12 @@
+<html>
+<body>
+报告 Lua 5.4 变量特性 <code>&lt;const&gt;</code> 和 <code>&lt;close&gt;</code> 的无效使用：
+<ul>
+  <li>未知特性，例如 <code>&lt;conts&gt;</code></li>
+  <li>同一个 <code>local</code> 列表中存在两个 <code>&lt;close&gt;</code> 变量</li>
+  <li><code>&lt;close&gt;</code> 的值为数字、字符串、<code>true</code> 或表构造函数</li>
+  <li>对 <code>&lt;const&gt;</code> 或 <code>&lt;close&gt;</code> 变量执行复合赋值，例如 <code>x += 1</code></li>
+</ul>
+<p>对此类变量进行 <code>x = 1</code> 等赋值始终显示为错误。</p>
+</body>
+</html>

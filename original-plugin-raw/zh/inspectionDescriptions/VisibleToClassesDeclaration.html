@@ -1,0 +1,44 @@
+<html>
+<body>
+报告在声明位置错误使用了 <code>@VisibleToClasses</code> 注解。
+<p>
+  该注解将 API 元素限制为其中列出的类以及声明该元素的整个 JPS 模块，因为它隐含了 Kotlin <code>internal</code> 的可见性。
+  因此，它适用于每个可以被多个类访问的元素，是否需要 <code>@ApiStatus.Internal</code> 标记取决于该元素的有效可见性，即其自身的修饰符与其包含类的修饰符的组合结果：
+</p>
+<table>
+  <tr>
+    <th align="left">有效可见性</th>
+    <th align="left"><code>@VisibleToClasses</code></th>
+    <th align="left"><code>@ApiStatus.Internal</code></th>
+  </tr>
+  <tr>
+    <td><code>public</code>、<code>protected</code></td>
+    <td>允许</td>
+    <td>在元素上、包含类中或在 <code>package-info.java</code> 中需要</td>
+  </tr>
+  <tr>
+    <td>Kotlin <code>internal</code>、Java package-private</td>
+    <td>允许</td>
+    <td>不适用，因此不需要</td>
+  </tr>
+  <tr>
+    <td><code>private</code></td>
+    <td>已报告</td>
+    <td>&mdash;</td>
+  </tr>
+</table>
+<p>
+  报告了一个 <code>private</code> 元素，因为能够访问该元素的所有内容都已在同一个文件中，因而也在该声明模块中，而注解本身允许这种情况，因此该处的类列表并不会限制任何内容。
+</p>
+<p>
+  除此之外，在以下情况下会报告该注解：
+</p>
+<ul>
+  <li>允许的类列表为空；</li>
+  <li>所列的名称与项目的任何类均不对应。搜索整个项目，因为允许使用 API 的类通常属于一个模块，而该模块会依赖于该 API 的模块。嵌套类可以拼写为 <code>com.example.Outer.Nested</code> 或 <code>com.example.Outer$Nested</code>。</li>
+</ul>
+<p>
+  <code>package-info.java</code> 的 package 语句中的 <code>@VisibleToClasses</code> 始终需要在同一个 package 语句中具有 <code>@ApiStatus.Internal</code>：一个软件包绝不会是 <code>internal</code>。
+</p>
+</body>
+</html>

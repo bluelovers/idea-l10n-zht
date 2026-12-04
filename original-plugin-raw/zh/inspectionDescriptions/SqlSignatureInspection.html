@@ -9,6 +9,6 @@ SELECT IFNULL() FROM foo; -- 错误
 SELECT IFNULL(a) FROM foo; -- 错误
 SELECT IFNULL(a, b) FROM foo; -- 正确
 SELECT IFNULL(a, b, c) FROM foo; -- 错误</code></pre>
-<p>在 MySQL 中，<code>IFNULL()</code> 函数严格接受两个实参。 因此，只有 <code>SELECT IFNULL(a, b) FROM foo;</code> 查询是正确的。</p>
+<p>在 MySQL 中，<code>IFNULL()</code> 函数严格接受两个实参。因此，只有 <code>SELECT IFNULL(a, b) FROM foo;</code> 查询是正确的。</p>
 </body>
 </html>

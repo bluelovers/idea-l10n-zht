@@ -2,6 +2,8 @@
 <body>
 <p>报告 @MockitoBean、@MockitoSpyBean 和 @TestBean 注解的 <code>value</code> 形参中不正确的 bean/方法引用。
 
+<p>另外还报告一个类型与多个 Bean 匹配，并且字段名称与其中任何一个都不匹配的未命名 @MockitoBean / @MockitoSpyBean 字段：无法选择要重写的 Bean，测试在运行时失败。指定目标 Bean 名称以进行解析。
+
 <p><b>示例：</b></p>
 <pre><code>
 @SpringBootTest
@@ -11,6 +13,9 @@ class TestBeanApplicationTests {
 
   @TestBean  // 报告“找不到 static 工厂方法”
   UserService userService;
+
+  @MockitoBean  // 报告“无法解析要重写的 Bean。“存在多个 'UserService' 类型的 Bean”
+  UserService userService;  // 存在两个 UserService 类型的 Bean，而且两个 Bean 的名称都不是“userService”
 }
 </code></pre>
 </body>

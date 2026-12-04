@@ -2,7 +2,7 @@
 <body>
 报告将使用 <code>open="true"</code> 声明的服务转换为比服务接口更具体的类的代码。
 <p>
-  如果服务在其 <code>plugin.xml</code> 注册中被标记为 "open"，则可被其他插件使用不同的实现重写。 将此类服务转换为特定的实现类不安全，因为在运行时实际实例可能是不同的类，从而会导致 <code>ClassCastException</code>。
+  如果服务在其 <code>plugin.xml</code> 注册中被标记为 "open"，则可被其他插件使用不同的实现重写。将此类服务转换为特定的实现类不安全，因为在运行时实际实例可能是不同的类，从而会导致 <code>ClassCastException</code>。
 </p>
 <p><b>示例：</b></p>
 <pre><code lang="xml">

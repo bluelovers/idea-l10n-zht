@@ -1,0 +1,7 @@
+<html>
+<body>
+<p>报告没有点的 <code>patch()</code> 目标。</p>
+<p><code>patch()</code> 会替换对象的特性。没有点的目标没有父对象，因此无法对其进行修补操作。
+  应改为对模块的特性进行修补操作。例如，<code>patch("collections")</code> 无效，但 <code>patch("collections.OrderedDict")</code> 有效。</p>
+</body>
+</html>

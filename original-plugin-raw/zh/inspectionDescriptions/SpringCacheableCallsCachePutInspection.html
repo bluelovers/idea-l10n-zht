@@ -1,0 +1,8 @@
+<html>
+<body>
+<p>当 <a href="https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/cache/annotation/CachePut.html">@CachePut</a> 方法在 <a href="https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/cache/annotation/Cacheable.html">@Cacheable</a> 方法内部被调用，且两者目标为同一个缓存时，进行报告。</p>
+
+虽然 <code>@CachePut</code> 强制方法执行以更新缓存，但 <code>@Cacheable</code> 在缓存命中时跳过其主体的执行。
+因此，一旦外层结果被缓存，将永远不会到达 <code>@CachePut</code> 调用，因此缓存更新会被静默忽略。
+</body>
+</html>

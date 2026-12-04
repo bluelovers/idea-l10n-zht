@@ -1,0 +1,16 @@
+<html><body>
+将 <code>if … else … end</code> 条件取反，并交换其两个分支。取反操作被简化：解包 <code>not</code> 并反转比较运算。
+<!-- tooltip end -->
+<pre><code>if a == b then
+    f()
+else
+    g()
+end</code></pre>
+会变为
+<pre><code>if a ~= b then
+    g()
+else
+    f()
+end</code></pre>
+仅为纯 <code>if</code>/<code>else</code>（没有 <code>elseif</code>）提供。
+</body></html>

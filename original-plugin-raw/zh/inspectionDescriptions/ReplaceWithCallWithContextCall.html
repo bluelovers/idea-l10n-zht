@@ -1,0 +1,40 @@
+<html>
+<body>
+报告其接收者仅用作 lambda 内的上下文实参的 <code>with</code> 函数调用。
+<p>
+    当传递给 <code>with</code> 的接收者从未被当作隐式接收者访问（例如，通过成员调用或 <code>this</code>），而是仅作为上下文实参传播到声明上下文形参的函数时，<code>with</code> 调用可被替换为 <code>context</code> 调用。这使得意图更加明确，并能更好地反映该值的实际使用方式。
+</p>
+<p>
+    该快速修复会将 <code>with</code> 被调用方替换为 <code>context</code>。
+</p>
+<p>
+    示例：
+</p>
+<pre><code>
+interface UserService {
+    fun log(message: String)
+}
+
+context(service: UserService)
+fun logStart() {
+    service.log("start")
+}
+
+fun run(service: UserService) {
+    with(service) {
+        logStart()
+    }
+}
+</code></pre>
+<p>在应用快速修复后：</p>
+<pre><code>
+fun run(service: UserService) {
+    context(service) {
+        logStart()
+    }
+}
+</code></pre>
+<!-- tooltip end -->
+<p>此检查需要启用 <code>ContextParameters</code> 语言特征。</p>
+</body>
+</html>

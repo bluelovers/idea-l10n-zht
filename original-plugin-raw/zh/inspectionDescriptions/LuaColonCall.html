@@ -1,0 +1,9 @@
+<html>
+<body>
+报告未立即调用的 <code>:</code> 成员访问。
+<p>
+Lua 的语法仅允许 <code>a:b</code> 作为方法调用 (<code>a:b(...)</code>)，因此未调用的冒号访问（如 <code>self:ad:onTap()</code>、纯 <code>x:y</code>）属于无效代码，通常隐藏着拼写错误。添加 <code>()</code> 来调用方法，或使用 <code>.</code> 进行字段访问。
+</p>
+<!-- tooltip end -->
+</body>
+</html>

@@ -3,7 +3,7 @@
 报告从嵌套类到外部类的非常量 <code>private</code> 成员的引用。
 对于此类引用，javac 将生成 package-private 合成访问器方法，这可能会危及安全性，因为看似为 private 的成员实际上可以从整个软件包中访问。
 <p>
-  嵌套类及其外部类会被编译为单独的类文件。 Java 虚拟机通常会禁止从一个类访问另一个类的 private 字段和方法。 为了实现从嵌套类访问外部类的 private 成员，javac 创建了一个 package-private 合成访问器方法。
+  嵌套类及其外部类会被编译为单独的类文件。 Java 虚拟机通常会禁止从一个类访问另一个类的 private 字段和方法。为了实现从嵌套类访问外部类的 private 成员，javac 创建了一个 package-private 合成访问器方法。
 </p>
 <p>
   通过将 <code>private</code> 成员设为 package-private，实际的可访问性变成了显式。

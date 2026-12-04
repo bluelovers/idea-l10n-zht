@@ -1,0 +1,9 @@
+<html><body>
+报告范围永远不会按编写的语句进行迭代的 <code>for</code> 循环：
+<ul>
+  <li><code>for i = #t, 1 do</code> — 递减计数，但默认步长为 <code>1</code>，因此函数体永远不会运行；该快速修复会追加 <code>, -1</code></li>
+  <li><code>for i = 1, 10, 0 do</code> — 在 Lua 5.3 及更早版本中，步长为零会导致无限循环，在 Lua 5.4 中则会抛出 <code>'for' step is zero</code> 错误。</li>
+  <li><code>for i = 10, 1, 1 do</code> — 步长远离限值，因此循环会运行零次</li>
+</ul>
+仅检查字面量边界和以 <code>#</code> 长度作为起始值的情况；包含变量边界或步长的循环永远不会被标记。
+</body></html>

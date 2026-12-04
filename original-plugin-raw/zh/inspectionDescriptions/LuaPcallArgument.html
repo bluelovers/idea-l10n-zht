@@ -1,0 +1,4 @@
+<html><body>
+报告其函数实参本身即为调用的 <code>pcall</code>/<code>xpcall</code>：在 <code>pcall(load_config())</code> 中，内部调用在 <code>pcall</code> <em>之前</em>执行，因此其中发生的错误将在不受保护的情况下进行转义，而 <code>pcall</code> 随后会尝试调用它返回的值。
+以同样方式检查 <code>xpcall</code> 的处理程序实参。快速修复会传递函数本身 (<code>pcall(f)</code>)，接合实参（<code>pcall(f, a, b)</code>、<code>pcall(obj.m, obj, x)</code>），或将调用包装在匿名函数中。有意返回函数的调用（<code>make_handler()</code> 等工厂函数）是已知的误报 — 先将结果赋给局部变量 (<code>local h = make_handler()</code>)，或者为该作用域禁用检查。
+</body></html>

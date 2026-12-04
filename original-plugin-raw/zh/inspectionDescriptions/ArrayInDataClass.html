@@ -1,6 +1,6 @@
 <html>
 <body>
-报告 <code>data</code> 类中类型为 <code>Array</code> 但没有被重写的 <code>equals()</code> 或 <code>hashCode()</code> 的属性。
+报告 <code>data class</code> 或 <code>value class</code> 中类型为 <code>Array</code> 但没有被重写的 <code>equals()</code> 或 <code>hashCode()</code> 的属性。
 <p>
     数组形参通过引用相等进行了比较，这可能是一种意外行为。
     在此类情况下，强烈建议重写 <code>equals()</code> 和 <code>hashCode()</code>。
@@ -28,6 +28,7 @@
       }
   }
 </code></pre>
+<p>对于 <code>value class</code>，该快速修复会生成特定于值类的 <code>equals()</code>。</p>
 <!-- tooltip end -->
 </body>
 </html>

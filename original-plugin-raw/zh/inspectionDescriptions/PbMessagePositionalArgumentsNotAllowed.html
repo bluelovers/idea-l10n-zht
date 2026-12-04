@@ -1,0 +1,16 @@
+<html>
+<body>
+<p>
+  报告使用 Python 创建 Protobuf 消息时使用的位置实参。
+</p>
+<p>
+  Protobuf 消息构造函数仅接受与消息字段匹配的关键字实参。
+  传递位置实参会在运行时导致 <code>TypeError</code>。
+</p>
+<p>示例：</p>
+<pre><code lang="Python">
+ProtoMessage("value")             # 不正确
+ProtoMessage(field_name="value")  # 正确
+</code></pre>
+</body>
+</html>

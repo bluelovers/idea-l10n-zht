@@ -1,0 +1,4 @@
+<html><body>
+标记左操作数为 <code>not</code> 一元表达式的 <code>==</code>/<code>~=</code>。
+<code>not</code> 的优先级高于比较运算符，因此 <code>not x == y</code> 会解析为 <code>(not x) == y</code> — 将布尔值与 <code>y</code> 比较，而作者的实际意图几乎总是 <code>x ~= y</code>。建议移除 <code>not</code> 并反转运算符，或添加括号改为 <code>not (x == y)</code>。当右操作数是 <code>true</code>/<code>false</code> 字面量或已知为布尔类型的表达式时，不报告（比较布尔值是合理的）；当 <code>not</code> 表达式被显式括在括号中时，也不报告 — 因为 <code>(not x) == y</code> 表明这是有意为止。
+</body></html>

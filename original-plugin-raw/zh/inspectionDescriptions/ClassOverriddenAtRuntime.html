@@ -1,17 +1,22 @@
 <html>
 <body>
-报告将在<b>运行时</b>而不是编译时解析为不同的类的类引用。
+报告将在运行时而不是编译时解析为<b>不同的类</b>的类引用。
+<br><br>
+当多个依赖项提供相同的完全限定名称，而编译和运行时类路径选择不同的名称时，就会发生这种情况。这可能会导致 <code>NoSuchMethodError</code>、<code>NoSuchFieldError</code> 或其他意想不到的运行时行为。
+<!-- tooltip end -->
 <br><br>
 <b>示例：</b>
 <pre>
   MainModule
   ├── DepModule
-  │   └── Av1.jar  ← my.example.A（将在运行时使用！）
+  │   └── Av1.jar  ← my.example.A（在运行时加载）
   └── Av2.jar      ← my.example.A（在编译时使用）
 </pre>
 该 IDE 从 <code>Av2</code> 中解析 <code>A</code>，但 JVM 从 <code>Av1</code> 加载它。
-调用仅在 <code>Av2</code> 中存在的方法会导致 <code>NoSuchMethodError</code>。
 <br><br>
-<b>修正</b>：将 <code>Av2</code> 移至 <code>DepModule</code> 之前，使编译和运行时均使用相同的类。
+<b>如何修正</b>：根据具体情况，重新排列依赖项（例如，将 <code>Av2</code> 移至 <code>DepModule</code> 之前）、移除其中一项、或将传递依赖项设为<b>已导出</b>。
+<br><br>
+仅适用于 IntelliJ (JPS) 项目模型。
+<p><small>2026.3 版最新变化</small>
 </body>
 </html>

@@ -1,0 +1,24 @@
+<html>
+<body>
+报告目标名称为 <code>_</code> 的基于名称的析构条目。
+由于 <code>_</code> 不可用，此类条目仅提取一个值后就将其丢弃，移除它不会改变语义。
+<p><b>完整形式示例：</b></p>
+<pre><code>
+  data class Foo(val bar: String, val qux: Int)
+
+  (val _ = bar, val qux) = Foo("", 0)
+</code></pre>
+<p>该快速修复会移除冗余的下划线条目：</p>
+<pre><code>
+  (val qux) = Foo("", 0)
+</code></pre>
+<p><b>简短形式示例</b>（启用基于名称的析构简短形式时）：</p>
+<pre><code>
+  val (_ = bar, qux) = Foo("", 0)
+</code></pre>
+<p>会变为：</p>
+<pre><code>
+  val (qux) = Foo("", 0)
+</code></pre>
+</body>
+</html>

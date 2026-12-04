@@ -1,0 +1,25 @@
+<html>
+<body>
+报告插件 XML 描述符中的引用，这些引用的目标无法通过包含模块的编译和运行时依赖项进行访问。
+<p>
+  将检查以下引用：
+</p>
+<ul>
+  <li>从 <code>&lt;extensions&gt;</code> 条目引用的扩展点。</li>
+  <li>从插件描述符特性和标签中引用的实现和接口类（不包括由 <code>PluginXmlRegistrationCheckInspection</code> 处理的注册）。</li>
+  <li>由其他操作和群组引用的操作和群组 ID（例如，<code>add-to-group</code> 的 <code>group-id</code>、<code>&lt;reference&gt;</code>、群组子项）。
+    仅定位特性（<code>relative-to-action</code>、<code>use-shortcut-of</code>）未检查，因为运行时允许灵活降级：不可解析的锚将回退至群组末尾，缺少快捷方式的基础操作只会使操作无快捷方式。</li>
+  <li>资源包引用（例如，<code>resource-bundle</code>、操作 <code>bundle</code>）。</li>
+</ul>
+
+<p>
+  一个插件可以由几个模块组成。此类模块在运行时共享同一个注册作用域，因此，即使没有模块依赖关系，同级模块的生产根中声明的扩展点、操作和群组也可以访问，并且不会被报告。类和资源包改为通过类加载器进行解析，并且仅在由插件主类加载器加载的同级模块之间豁免：所有包含 <code>loading="embedded"</code> 的内容模块，或打包进主插件 jar 且没有自己的内容模块描述符的模块。具有任何其他加载模式的内容模块都拥有自己的类加载器，它只会看到声明的依赖关系，因此其类和捆绑包仍会被报告。多模块插件配置从 <code>Plugin DevKit | Plugin descriptor | Plugin.xml registration check</code> 检查中获取。
+</p>
+
+<p>
+  可以通过快速修复在包含引用元素的模块上添加构建系统依赖项，在适用的情况下，还可以在插件描述符中添加相应的 <code>&lt;depends&gt;</code>、<code>&lt;dependencies&gt;</code> / <code>&lt;plugin&gt;</code> 或 <code>&lt;dependencies&gt;</code> / <code>&lt;module&gt;</code> 条目。
+  测试根中的描述符会获取测试范围内的依赖关系，因为它仅在测试类路径上加载。
+  引用另一个模块测试根的生产描述符无法修正，因为测试输出不会打包到插件中。
+</p>
+</body>
+</html>

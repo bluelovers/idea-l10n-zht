@@ -5,7 +5,7 @@
     当前的编译器警告（从 Kotlin 1.6.20 开始提供）将成为 Kotlin 1.8 中的错误。
 </p>
 <p>
-    进度和范围类型 (<code>kotlin.ranges</code>) 将在 1.9 及更高版本中开始实现 <code>Collection</code> 接口。 此更新将导致重载函数的解析发生变化。 例如，在下面的示例中，<code>test(1..5)</code> 调用将在 Kotlin 1.8 及更早版本中被解析为 <code>test(t: Any)</code>，而在 Kotlin 1.9 及更高版本中被解析为 <code>test(t: Collection&lt;*&gt;)</code>。
+    进度和范围类型 (<code>kotlin.ranges</code>) 将在 1.9 及更高版本中开始实现 <code>Collection</code> 接口。此更新将导致重载函数的解析发生变化。例如，在下面的示例中，<code>test(1..5)</code> 调用将在 Kotlin 1.8 及更早版本中被解析为 <code>test(t: Any)</code>，而在 Kotlin 1.9 及更高版本中被解析为 <code>test(t: Collection&lt;*&gt;)</code>。
 </p>
 <pre><code>
   fun test(t: Any) { }

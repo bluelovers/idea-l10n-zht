@@ -1,0 +1,14 @@
+<html>
+<body>
+报告基于名称的析构声明，其中显式变量重命名与属性名称重复。
+<p><b>示例：</b></p>
+<pre><code>
+  data class Foo(val bar: String)
+  (val bar = bar) = Foo("")
+</code></pre>
+<p>该快速修复会移除冗余的重命名：</p>
+<pre><code>
+  (val bar) = Foo("")
+</code></pre>
+</body>
+</html>

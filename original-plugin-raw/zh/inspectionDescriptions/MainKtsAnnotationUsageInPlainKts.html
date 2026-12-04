@@ -1,0 +1,24 @@
+<html>
+<body>
+<p>
+    在普通 Kotlin 脚本 (<code>.kts</code>) 而非主 Kotlin 脚本 (<code>.main.kts</code>) 中使用 <code>@DependsOn</code>、<code>@Repository</code> 和 <code>@Import</code> 注解时，报告这些注解。
+</p>
+<p>
+    这些注解仅由主 Kotlin 脚本定义提供，因此仅在 <code>.main.kts</code> 文件中受支持。普通的 <code>.kts</code> 脚本没有任何处理它们的功能：引用无法解析，它们声明的依赖关系或脚本 import 永远不会生效。
+</p>
+<p>
+    该快速修复会将文件重命名为 <code>.main.kts</code>，这会切换脚本定义，以便注释能够按预期解析和工作。
+</p>
+<pre><code>
+@file:DependsOn("com.example:my-library:1.0")
+@file:Import("helper.main.kts")
+
+// 在普通 .kts 脚本中，这些注解不会解析，也无效。
+println("Hello")
+</code></pre>
+<!-- tooltip end -->
+<p>
+    如果您实际上不需要外部依赖项，可以将文件作为普通 <code>.kts</code> 脚本保留，并移除注解。
+</p>
+</body>
+</html>

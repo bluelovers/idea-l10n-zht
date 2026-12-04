@@ -1,0 +1,7 @@
+<html><body>
+为未标注类型的 <code>local</code> 变量添加显式类型注解，当从其初始化函数推断出的类型具有简单的书写形式（基元类型、可选类型或其联合类型）时，使用该类型。不提供表结构和未知类型。
+<!-- tooltip end -->
+<pre><code>local n = getCount()</code></pre>
+会变为
+<pre><code>local n: number = getCount()</code></pre>
+</body></html>

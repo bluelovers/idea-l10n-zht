@@ -1,0 +1,31 @@
+<html>
+<body>
+报告从未在 lambda 体内使用过其上下文实参的 <code>context(...)</code> 调用。
+<p>
+    当引入的上下文形参均未被使用时，整个 <code>context(...)</code> 调用就会多余，而且 lambda 体可以进行内联。当只有部分上下文实参未使用时，可以移除冗余的实参。
+</p>
+<p><b>移除冗余的上下文调用</b>可用于自动修正代码。</p>
+<p>示例：</p>
+<pre><code>
+    context(message: String)
+    fun log() {}
+
+    fun test() {
+        context("string", 42) {
+            log()
+        }
+    }
+</code></pre>
+<p>应用该快速修复后：</p>
+<pre><code>
+    context(message: String)
+    fun log() {}
+
+    fun test() {
+        context("string") {
+            log()
+        }
+    }
+</code></pre>
+</body>
+</html>

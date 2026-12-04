@@ -1,0 +1,66 @@
+<html>
+<body>
+报告持久状态类中某个存储不会保存的属性。
+<p>将每个设置写成以下两种形式之一。</p>
+<ul>
+  <li><b>不可变状态</b>。使属性保持只读状态，并将来自 
+<code>com.intellij.util.xmlb.annotations</code> 的存储注解放在字段上，例如 <code>@Property</code>、<code>@OptionTag</code>、<code>@Attribute</code>、<code>@XCollection</code> 或 <code>@XMap</code>。
+    在 Kotlin 代码中添加 <code>@JvmField</code>，以便注解作用于该字段。
+    将此形式与 <code>SerializablePersistentStateComponent</code> 和 <code>data class</code> 一起使用。
+  </li>
+  <li><b>可变状态</b>。将属性设为 public 且可变。在 Kotlin 代码中使用 <code>var</code>，或在 Java 代码中使用 public 非 final 字段。存储会在没有注解的情况下绑定此类属性。
+    将此形式与 <code>BaseState</code> 一起使用。
+  </li>
+</ul>
+<p>将存储注解放在字段上，而不是 getter 上。仅在 getter 上放置注解不会创建绑定，因为存储需要 setter 才能将值加载回来。
+</p>
+<p>根据属性类型选择注解。为集合使用 <code>@XCollection</code>，为映射使用 <code>@XMap</code>，因为它们各自都说明了 XML 的结构。 <code>@Property</code> 适用于所有其他类型。
+</p>
+<p>当存储必须跳过属性时，使用来自 <code>com.intellij.util.xmlb.annotations</code> 的 <code>@Transient</code> 对其进行标记。
+</p>
+<p>任何其他形式的属性看起来都正确，但存储不会为其写入任何内容。
+  每次 IDE 重启后，该属性将再次采用其默认值，用户会丢失设置。
+  存储不会发出警告，因此该缺陷会一直隐藏，直至用户报告数据丢失。
+</p>
+<p><b>注意</b>：<code>com.intellij.configurationStore.Property</code> 是不同的注解。它包含描述，并且存储不会因为它而保存属性。</p>
+<p>示例 (Kotlin)：</p>
+<pre><code lang="kotlin">
+@State(name = "MySettings", storages = [Storage("my.xml")])
+class MySettings : SerializablePersistentStateComponent&lt;MySettings.State&gt;(State()) {
+  data class State(
+    @JvmField val showTimestamp: Boolean = true,            // 错误：没有存储注解
+    @JvmField @Property val showSource: Boolean = true,      // 正确：不可变状态
+  )
+}
+</code></pre>
+<pre><code lang="kotlin">
+class MyState : BaseState() {
+  var showTimestamp: Boolean = true // 正确：可变状态
+}
+</code></pre>
+<p>示例 (Java)：</p>
+<pre><code lang="java">
+public final class State {
+  public final boolean showTimestamp = true; // 错误：final，且没有存储注解
+  public boolean showSource = true;          // 正确
+}
+</code></pre>
+<p>该检查还接受另外两种形式，因为上述规则不适用于它们：</p>
+<ul>
+  <li>具有 <code>@kotlinx.serialization.Serializable</code> 的类的只读属性。
+    <code>kotlinx.serialization</code> 会替换此类的 Bean 绑定，并保存只读属性。
+    不要仅为了保留只读属性而将此注解添加到现有状态类。
+    它以 JSON 形式写入状态，因此存储无法读取用户已保存的设置文件。
+  </li>
+  <li>持有组件依赖关系的成员，例如 <code>Project</code>、<code>CoroutineScope</code> 或 <code>Flow</code>。存储无法写入该类型的值，因此请将成员保留为只读状态。
+  </li>
+</ul>
+<p>
+  该检查仅报告存储可以识别的成员。
+  它不会报告 Kotlin <code>private var</code> 或 <code>protected var</code> 属性。
+</p>
+
+<!-- tooltip end -->
+<p><small>2026.3 版最新变化</small>
+</body>
+</html>

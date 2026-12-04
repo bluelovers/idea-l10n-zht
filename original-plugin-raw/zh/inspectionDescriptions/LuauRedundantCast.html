@@ -1,0 +1,3 @@
+<html><body>
+报告目标类型与已经为操作数推断出的类型完全相同的 Luau 类型断言 <code>expr :: T</code>，因此该转换无效 — 在 <code>local n = 1</code> 中，断言 <code>n :: number</code> 可被简化为 <code>n</code>。仅当操作数被精确推断为普通基元目标类型时才会触发；不处理用户类型、表类型、联合类型和 <code>any</code> 类型。
+</body></html>

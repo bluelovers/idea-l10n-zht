@@ -52,7 +52,7 @@ suspend fun longProcessing(value: String) { ... }
     <li>重新排列代码，使隐式 <code>CoroutineScope</code> 来自当前的语法上下文</li>
 </ul>
 <p>
-    如果您确定代码是正确的，可以通过显式指定接收者来使您的意图明确。 在上面的示例中，这将是 <code>this@runBlocking.launch { ... }</code>。
+    如果您确定代码是正确的，可以通过显式指定接收者来使您的意图明确。在上面的示例中，这将是 <code>this@runBlocking.launch { ... }</code>。
     但请注意，在这种情况下，代码的语义<b>不会改变</b>。
 </p>
 </body>

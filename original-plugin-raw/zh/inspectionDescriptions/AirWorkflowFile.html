@@ -1,0 +1,23 @@
+<html>
+<body>
+报告 <code>.air/workflows</code> 中 Markdown 文件的前言和提示中的问题。
+<p>该检查会报告下列问题：</p>
+<ul>
+  <li>无 YAML 前言：文件没有以 <code>---</code> 行开头，或者前言没有结束 <code>---</code> 行。</li>
+  <li>字段不正确或未知，或 cron 表达式不正确。</li>
+  <li>前言后的提示为空。</li>
+</ul>
+<p>示例：</p>
+<pre><code>---
+name: Nightly review
+trigger:
+  kind: schedule
+  cron: "0 8 * * MONDAY"
+agent:
+  name: codex
+---
+</code></pre>
+<p>这里 <code>MONDAY</code> 不是一个工作日名称，并且提示为空。</p>
+<p>使用 <b>Fix with agent</b>（使用智能体修正）打开智能体草稿，以修正工作流文件中的错误。</p>
+</body>
+</html>

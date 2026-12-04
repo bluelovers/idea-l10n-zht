@@ -1,0 +1,22 @@
+<html>
+<body>
+报告扩展 <code>KotlinApplicableInspectionBase.Simple&lt;KtCallExpression, ...&gt;</code> 而不重写 <code>getApplicableRanges</code> 的 Kotlin 检查。
+<h2>示例</h2>
+<p>之前：</p>
+<pre><code lang="kotlin">
+  internal class MyInspection : KotlinApplicableInspectionBase.Simple&lt;KtCallExpression, Unit&gt;() {
+     ...
+  }
+</code></pre>
+<p>之后：</p>
+<pre><code lang="kotlin">
+  internal class MyInspection : KotlinApplicableInspectionBase.Simple&lt;KtCallExpression, Unit&gt;() {
+     override fun getApplicableRanges(element: KtCallExpression): List<TextRange> {
+         return ApplicabilityRanges.calleeExpression(element)
+     }
+     ...
+  }
+</code></pre>
+
+</body>
+</html>

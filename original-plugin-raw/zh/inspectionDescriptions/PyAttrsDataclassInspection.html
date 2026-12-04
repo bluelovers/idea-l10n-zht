@@ -1,0 +1,18 @@
+<html>
+<body>
+<p>报告使用 <code>attrs</code> 库 (<code>attr.s</code>/<code>attr.ib</code>) 创建的类的无效定义和用法。</p>
+<p>
+  检测到的问题包括与 <code>attrs</code> 生成的方法（如 <code>__init__</code>、<code>__repr__</code> 或比较方法）冲突的手写方法、无效的 <code>@&lt;attribute&gt;.default</code> 或 <code>@&lt;attribute&gt;.validator</code> 装饰方法、冲突的 <code>default</code>/<code>factory</code> 实参，以及不正确的 <code>__attrs_post_init__</code> 签名。
+</p>
+<p><b>示例：</b></p>
+<pre><code>
+import attr
+
+
+@attr.s
+class Point:
+    x = attr.ib()
+    y = attr.ib()
+</code></pre>
+</body>
+</html>

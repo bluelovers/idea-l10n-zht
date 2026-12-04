@@ -2,7 +2,7 @@
 <body>
 报告实现 <code>java.io.Serializable</code> 但不定义 <code>serialVersionUID</code> 字段的非 static 内部类。
 <p>
-  如果没有 <code>serialVersionUID</code> 字段，对该类做出的任何更改都将导致以前序列化的版本不可读。 强烈建议 <code>Serializable</code> 非 static 内部类包含 <code>serialVersionUID</code> 字段，否则由于合成访问器方法的差异，默认序列化算法可能导致编译器之间的序列化版本不兼容。
+  如果没有 <code>serialVersionUID</code> 字段，对该类做出的任何更改都将导致以前序列化的版本不可读。强烈建议 <code>Serializable</code> 非 static 内部类包含 <code>serialVersionUID</code> 字段，否则由于合成访问器方法的差异，默认序列化算法可能导致编译器之间的序列化版本不兼容。
 </p>
 <p>
   建议通过快速修复添加缺失的 <code>serialVersionUID</code> 字段。

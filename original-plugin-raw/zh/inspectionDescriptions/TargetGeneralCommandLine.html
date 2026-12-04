@@ -1,0 +1,14 @@
+<html>
+<body>
+报告隐式选择其进程环境的 <code>GeneralCommandLine</code> 代码。
+<p>
+  <code>GeneralCommandLine</code> 可以从其可执行路径或工作目录中选择非本地进程环境。
+  目标原生的可执行字符串可以根据工作目录进行此选择。
+  对于 WSL 和 Dev Containers 中的项目而言，此行为较为脆弱。
+</p>
+<p>
+  当您必须使用 <code>GeneralCommandLine</code> 时，使用 <code>asNioPath()</code> 转换 <code>EelPath</code>。
+  当执行环境已可用时，优先选择 <code>EelExecApi</code>。
+</p>
+</body>
+</html>

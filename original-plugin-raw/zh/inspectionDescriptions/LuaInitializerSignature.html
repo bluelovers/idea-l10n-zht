@@ -1,0 +1,5 @@
+<html><body>
+报告声明的形参数量多于类构造函数实际传入形参数量的初始化函数方法 (<code>function Widget:init(x)</code>)。微件风格的框架会从 <code>new</code> 中通过反射调用初始化函数方法 &mdash; <code>if o.init then o:init() end</code> &mdash; 且<em>不</em>传入任何实参，因此所有声明的形参在运行时都会静默设为 <code>nil</code>。
+<p>
+此检查基于精确分析，而非启发式判断：它会解析类的实际构造函数，找到其中的初始化函数调用，并将实参数量与声明的形参数量进行比较。如果构造函数转发 vararg（例如 middleclass 的 <code>instance:initialize(...)</code>），或者无法解析构造函数，则<em>不会</em>触发此检查。
+</body></html>

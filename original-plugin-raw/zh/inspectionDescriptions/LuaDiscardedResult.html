@@ -1,0 +1,8 @@
+<html><body>
+标记被调用方是已知无副作用的 stdlib 函数的调用声明 —
+单独一行的 <code>string.rep("x", 3)</code>、<code>s:upper()</code>、<code>tostring(x)</code>。
+Lua 字符串不可变，因此此类调用会计算出一个值并立即丢弃；该语句没有任何作用。涵盖 <code>string</code>、<code>table</code>、
+<code>math</code> 和 <code>os</code> 中的纯函数部分、纯全局函数（<code>tostring</code>、
+<code>tonumber</code>、<code>type</code>…），以及方法风格的字符串调用。如果调用的结果在任意位置被使用，则不会标记该调用；同样，如果被调用方被同一文件中的局部变量所遮蔽 (<code>local string = …</code>)，也不会对其进行标记。建议将结果赋给局部变量，或者对于 
+<code>s:gsub(…)</code> 样式的调用，将其重新赋给接收者。
+</body></html>

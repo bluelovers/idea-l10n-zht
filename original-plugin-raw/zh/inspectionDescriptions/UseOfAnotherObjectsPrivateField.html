@@ -1,7 +1,7 @@
 <html>
 <body>
 报告对另一个对象的 <code>private</code> 或 <code>protected</code> 字段的访问。
-Java 允许访问与当前对象属于同一类的对象的此类字段，但某些编码样式不鼓励这种用法。 此外，这种对 <code>private</code> 字段的直接访问在面向组件的架构（例如 Spring 或 Hibernate）中可能会失败，它们期望对其他对象的所有访问都通过方法调用进行，以便框架可以使用代理调解访问。
+Java 允许访问与当前对象属于同一类的对象的此类字段，但某些编码样式不鼓励这种用法。此外，这种对 <code>private</code> 字段的直接访问在面向组件的架构（例如 Spring 或 Hibernate）中可能会失败，它们期望对其他对象的所有访问都通过方法调用进行，以便框架可以使用代理调解访问。
 <p><b>示例：</b></p>
 <pre><code>
   public class Base {

@@ -1,0 +1,15 @@
+<html>
+<body>
+报告使用了声明已通过前面的注释标记为已弃用的 Lua 函数、方法或字段。
+<p>
+  当声明正上方的注释块中提到 <code>deprecated</code> （例如 <code>--- (Deprecated) …</code> 或 <code>-- @deprecated</code>）时，将此声明视为已弃用。
+  已弃用的用法会以删除线形式显示。
+</p>
+<pre><code>
+---（已弃用）请改用 getDataDir
+function DataStorage:getHistoryDir() end
+
+DataStorage:getHistoryDir()   -- 已报告（删除线）
+</code></pre>
+</body>
+</html>

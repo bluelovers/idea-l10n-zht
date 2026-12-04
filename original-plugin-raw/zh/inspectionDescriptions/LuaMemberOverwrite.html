@@ -1,0 +1,7 @@
+<html>
+<body>
+报告在同一文件中多次定义的表成员：构造函数字段 (<code>check = "hello"</code>)、方法定义 (<code>function Cache:check()</code>) 和静态赋值 (<code>Cache.check = …</code>) 都会写入同一个表字段，最后一次写入的值会静默覆盖之前的值。静态类型语言会将此情况视为重复成员并予以拒绝；在 Lua 中，较早的定义只会变得不可访问 — 或者，当函数被值覆盖时，后续调用会在运行时失败。
+<!-- tooltip end -->
+<p>在为此检查设定的严重性级别，报告重新定义的函数和种类不匹配（值 ↔ 函数）。数据字段中的新值，例如 <code>box.value = 10</code>，是普通状态，不会被报告。不报告方法内部对实例的修补 (<code>self.check = …</code>)。</p>
+</body>
+</html>

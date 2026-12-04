@@ -1,17 +1,17 @@
 <html>
 <body>
-报告 Kotlin 对可被替换为 <code>enumEntries<T>()</code> 的 <code>enumValues<T>()</code> 方法的调用。
+报告 Kotlin 对可被替换为 <code>enumEntries&lt;T&gt;()</code> 的 <code>enumValues&lt;T&gt;()</code> 方法的调用。
 <p>
-    使用 <code>enumEntries<T>()</code> 可能会提高代码的性能。
+    使用 <code>enumEntries&lt;T&gt;()</code> 可能会提高代码的性能。
 </p>
 <p>
-    该快速修复会将 <code>enumValues<T>()</code> 替换为 <code>enumEntries<T>()</code>。
+    该快速修复会将 <code>enumValues&lt;T&gt;()</code> 替换为 <code>enumEntries&lt;T&gt;()</code>。
 </p>
 <p>
     <b>更多详细信息</b>：<a href="https://youtrack.jetbrains.com/issue/KT-61120/Consider-deprecating-or-decommisioning-enumValues-intrinsic-in-the-favor-of-enumEntries">KT-61120 为 Enum.values() 提供了现代且高效的替代</a>
 </p>
 <p>
-    <b>注意</b>：<code>enumEntries<T>()</code> 的返回值类型与 <code>enumValues<T>()</code> 的返回值类型不同（<code>EnumEntries&lt;T&gt;</code> 继承自 <code>List&lt;T&gt;</code>，而不是 <code>Array&lt;T&gt;</code>）。
+    <b>注意</b>：<code>enumEntries&lt;T&gt;()</code> 的返回值类型与 <code>enumValues&lt;T&gt;()</code> 的返回值类型不同（<code>EnumEntries&lt;T&gt;</code> 继承自 <code>List&lt;T&gt;</code>，而不是 <code>Array&lt;T&gt;</code>）。
     因此，在某些情况下，快速修复会插入额外的 <code>.toTypedArray()</code> 转换，以避免破坏代码，但在大多数情况下，替换将在没有该转换的情况下完成（例如，在 <code>for</code> 循环中）。
 </p>
 <p><b>示例：</b></p>
@@ -20,9 +20,9 @@
         V1, V2
     }
 
-    <b>enumValues</b><Version>().values().forEach { /* .. */ }
-    val firstVersion = <b>enumValues</b><Version>()[0]
-    functionExpectingArray(<b>enumValues</b><Version>())
+    <b>enumValues</b>&lt;Version&gt;().values().forEach { /* .. */ }
+    val firstVersion = <b>enumValues</b>&lt;Version&gt;()[0]
+    functionExpectingArray(<b>enumValues</b>&lt;Version&gt;())
 </code></pre>
 <p>在应用快速修复后：</p>
 <pre><code>
@@ -30,9 +30,9 @@
         V1, V2
     }
 
-    <b>enumEntries</b><Version>().forEach { /* .. */ }
-    val firstVersion = <b>enumEntries</b><Version>()[0]
-    functionExpectingArray(<b>enumEntries<Version>().toTypedArray()</b>)
+    <b>enumEntries</b>&lt;Version&gt;().forEach { /* .. */ }
+    val firstVersion = <b>enumEntries</b>&lt;Version&gt;()[0]
+    functionExpectingArray(<b>enumEntries</b>&lt;Version&gt;().toTypedArray())
 </code></pre>
 </body>
 </html>

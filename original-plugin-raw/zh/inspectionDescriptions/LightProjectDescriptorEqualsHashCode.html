@@ -1,0 +1,18 @@
+<html>
+<body>
+报告不重写 <code>equals()</code> 和 <code>hashCode()</code> 的测试项目描述符和描述符构建器（<code>com.intellij.testFramework.LightProjectDescriptor</code> 的子类）。
+
+<p>
+  仅当之前使用的描述符与当前测试请求的描述符相等 (<code>equals()</code>) 时，轻量级测试才会重用已打开的项目（请参阅 <code>com.intellij.testFramework.LightPlatformTestCase#doSetup</code>）。
+  使用默认身份 <code>equals()</code>，每个新创建的描述符实例都被视为不同，这迫使整个项目重新设置，从而减缓测试速度。
+</p>
+<p>
+  请实现 <code>equals()</code> 和 <code>hashCode()</code>，或重用单个共享的描述符实例（例如，一个 <code>static final</code> 字段或一个 Kotlin <code>object</code>）。
+</p>
+
+<p>
+  不会报告在 <code>static</code> 字段中发布其自己的共享描述符实例的类。
+  无法将仅通过 <i>test</i> 类的 <code>static final</code> 字段引用的描述符识别为重用，它们可能仍会被报告；因此该检查默认禁用。
+</p>
+</body>
+</html>

@@ -30,9 +30,9 @@ cast(list[object], int_list)  # 正确
 <!-- tooltip end -->
 <p>该检查依赖于静态类型信息；当类型未知时，不会报告警告。</p>
 
-<p>使用<b>忽略泛型类型实参的差异</b>选项可控制是否考虑泛型类型实参。 启用后（默认设置），仅会按基类比较形参化类型，因此允许进行 <code>cast(list[object], int_list)</code> 之类的转换。 禁用此选项还会报告只有其（不变）类型实参不同的转换。</p>
+<p>使用<b>忽略泛型类型实参的差异</b>选项可以控制是否考虑泛型类型实参的差异。启用（默认设置）后，将忽略差异：只要相应类型实参位于同一继承层次结构中，就允许强制转换，因此即使 <code>list</code> 不变，也不会报告 <code>cast(list[object], int_list)</code>。禁用此选项还会报告只有其（不变）类型实参不同的转换。</p>
 
-<p>使用<b>忽略 TypedDict 结构(将 TypedDict 视为 dict)</b>选项来控制是否将 <code>TypedDict</code> 视为普通字典。 启用后（默认设置），允许将 <code>dict</code> 转换为 <code>TypedDict</code>（或反向转换），因为 <code>TypedDict</code> 在运行时为 <code>dict</code>：</p>
+<p>使用<b>忽略 TypedDict 结构(将 TypedDict 视为 dict)</b>选项来控制是否将 <code>TypedDict</code> 视为普通字典。启用（默认设置）后，允许将 <code>dict</code> 转换为 <code>TypedDict</code>（或反向转换），因为 <code>TypedDict</code> 在运行时为 <code>dict</code>：</p>
 <pre><code>
 from typing import TypedDict, cast
 

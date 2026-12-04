@@ -1,0 +1,40 @@
+<html>
+<body>
+报告包含可变集合的 <code>MutableStateFlow</code>。
+<p>
+  状态流通过 <code>Any.equals</code> 将新值与当前值进行比较。
+  集合的变异更改将保持相同的实例，因此状态流不会发出任何内容。
+  每个收集器都会错过该更改。
+</p>
+<p>
+  请改用只读集合类型。
+  只读类型会将每个变异转化为编译错误。
+  将新集合赋值给 <code>value</code> 以发出更改。
+</p>
+<p><b>示例：</b></p>
+<pre><code>
+  val state = MutableStateFlow(mutableListOf&lt;Int&gt;())
+
+  fun add() {
+      state.value.add(1) // 状态流不发出任何内容。
+  }
+</code></pre>
+<p>在应用快速修复后：</p>
+<pre><code>
+  val state = MutableStateFlow(listOf&lt;Int&gt;())
+
+  fun add() {
+      state.value.add(1) // 编译错误。
+  }
+</code></pre>
+<p>
+  该快速修复仅更改初始值。
+  将每个变异替换为赋值：
+</p>
+<pre><code>
+  fun add() {
+      state.value = state.value + 1 // 状态流发出一个新值。
+  }
+</code></pre>
+</body>
+</html>
